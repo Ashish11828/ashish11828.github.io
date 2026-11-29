@@ -18,7 +18,7 @@ import { GeminiApiError, withExponentialBackoff } from './gemini.ts';
 
 export type ChatPersonaId = 'guide' | 'recruiter' | 'quick';
 export type VoiceName = 'Kore' | 'Zephyr' | 'Fenrir' | 'Puck' | 'Charon';
-export type SupportedLanguage = 'en' | 'en-US' | 'es' | 'de' | 'fr' | 'ja' | 'pt';
+export type SupportedLanguage = 'en' | 'en-US' | 'es' | 'de' | 'fr' | 'ja' | 'pt' | 'zh-CN';
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   en: 'British English (UK)',
@@ -28,6 +28,7 @@ const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   fr: 'French (Français)',
   ja: 'Japanese (日本語)',
   pt: 'Portuguese (Português)',
+  'zh-CN': 'Simplified Chinese (简体中文)',
 };
 
 export function sanitizeLanguage(raw: unknown): SupportedLanguage {
@@ -38,7 +39,8 @@ export function sanitizeLanguage(raw: unknown): SupportedLanguage {
     raw === 'de' ||
     raw === 'fr' ||
     raw === 'ja' ||
-    raw === 'pt'
+    raw === 'pt' ||
+    raw === 'zh-CN'
   ) {
     return raw;
   }

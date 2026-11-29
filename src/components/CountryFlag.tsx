@@ -12,7 +12,8 @@ export type CountryCode =
   | 'EE'
   | 'GB'
   | 'PT'
-  | 'FR';
+  | 'FR'
+  | 'CN';
 
 export const COUNTRY_NAMES: Record<CountryCode, string> = {
   IN: 'India',
@@ -27,6 +28,7 @@ export const COUNTRY_NAMES: Record<CountryCode, string> = {
   GB: 'United Kingdom',
   PT: 'Portugal',
   FR: 'France',
+  CN: 'China',
 };
 
 interface CountryFlagProps {
@@ -48,6 +50,17 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
     : { role: 'img' as const, 'aria-label': label, focusable: false as const };
 
   switch (code) {
+    case 'CN':
+      return (
+        <svg viewBox="0 0 30 20" className={baseClass} {...a11yProps}>
+          <rect width="30" height="20" fill="#DE2910" />
+          <path d="m6 3 .75 2.1 2.25.05-1.8 1.3.65 2.15L6 7.3l-1.85 1.3.65-2.15L3 5.15l2.25-.05z" fill="#FFDE00" />
+          <circle cx="11.1" cy="3.4" r=".75" fill="#FFDE00" />
+          <circle cx="13.1" cy="5.5" r=".75" fill="#FFDE00" />
+          <circle cx="13.1" cy="8.3" r=".75" fill="#FFDE00" />
+          <circle cx="11.1" cy="10.4" r=".75" fill="#FFDE00" />
+        </svg>
+      );
     case 'IN':
       return (
         <svg viewBox="0 0 30 20" className={baseClass} {...a11yProps}>

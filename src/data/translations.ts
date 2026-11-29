@@ -1,6 +1,6 @@
 import type { CountryCode } from '../components/CountryFlag';
 
-export type LanguageCode = 'en' | 'en-US' | 'es' | 'de' | 'fr' | 'ja' | 'pt';
+export type LanguageCode = 'en' | 'en-US' | 'es' | 'de' | 'fr' | 'ja' | 'pt' | 'zh-CN';
 
 export interface LanguageOption {
   code: LanguageCode;
@@ -18,6 +18,7 @@ export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { code: 'fr', shortLabel: 'FR', nativeName: 'Français', englishName: 'French', flag: 'FR' },
   { code: 'ja', shortLabel: 'JA', nativeName: '日本語', englishName: 'Japanese', flag: 'JP' },
   { code: 'pt', shortLabel: 'PT', nativeName: 'Português', englishName: 'Portuguese', flag: 'PT' },
+  { code: 'zh-CN', shortLabel: '中文', nativeName: '简体中文', englishName: 'Simplified Chinese', flag: 'CN' },
 ];
 
 export interface PortfolioTranslations {
@@ -204,7 +205,7 @@ export interface PortfolioTranslations {
   };
 }
 
-export const TRANSLATIONS: Record<LanguageCode, PortfolioTranslations> = {
+const BASE_TRANSLATIONS: Record<Exclude<LanguageCode, 'zh-CN'>, PortfolioTranslations> = {
   en: {
     nav: {
       projects: 'Projects',
@@ -1823,6 +1824,60 @@ export const TRANSLATIONS: Record<LanguageCode, PortfolioTranslations> = {
   },
 };
 
+const chineseUi: PortfolioTranslations = {
+  ...BASE_TRANSLATIONS.en,
+  nav: { projects: '项目', research: '研究', experience: '经历', recognition: '荣誉', contact: '联系', viewCv: '查看简历' },
+  hero: {
+    ...BASE_TRANSLATIONS.en.hero,
+    role: 'XR / 空间计算工程师与研究者', degree: '印度理工学院焦特布尔分校硕士', domains: '智能眼镜 · 以人为本的人工智能',
+    headlineStart: '打造空间 XR', headlineAccent: '服务人群与真实场景',
+    bio: '我致力于打造免手持 XR 与智能眼镜体验，将空间交互与以人为本的人工智能相结合。工作涵盖无障碍 AR 指引、工业混合现实，以及面向真实环境的研究原型。',
+    exploreProjects: '浏览项目', emailMe: '发送邮件', footprint: '涉及 10 个国家', daylightMode: '日间模式', twilightMode: '暮光模式',
+    playReel: '播放动画展示', pauseReel: '暂停动画展示', audioBio: '语音简介', focusWord: '方向', playing: '播放中', paused: '已暂停',
+  },
+  metrics: [
+    { label: '2026 国际会议', detail: 'ESA XR · AIVR · ICMLAI · XRM' },
+    { label: 'Meta XROS 研究员', detail: '从 2,800 多名申请者中入选' },
+    { label: 'DJX · GAME FREAK · Tracks', detail: '₹50,000 导师奖 · 日本编程 100/100' },
+    { label: '已解决题目', detail: 'CodeChef Diamond 徽章' },
+  ],
+  marquee: ['扩展现实', '智能眼镜', '以人为本的人工智能', '量子机器学习', '空间接口', '机器人', '人工智能安全与评估', '空间叙事'],
+  sections: {
+    ...BASE_TRANSLATIONS.en.sections,
+    projectsEyebrow: '精选作品', projectsTitle: '项目', inspectProject: '查看项目', details: '详情',
+    researchEyebrow: '研究', researchTitle: '研究成果', googleScholar: 'Google Scholar', explainWithAi: '用 AI 解读',
+    experienceEyebrow: '经历', experienceTitle: '工作与学习经历', focusCraftTitle: '研究方向', focusCraftSubtitle: '探索中的主题与技能',
+    primaryFocus: '重点方向', clickSwitchReel: '点击切换场景', researchInterests: '研究兴趣', skillsMatrix: '技能矩阵',
+    recognitionEyebrow: '荣誉与认可', recognitionTitle: '荣誉', filterByCountry: '按国家筛选', allWord: '全部',
+    featuredUnderResearchBefore: '查看', featuredUnderResearchMid: '项精选成果', viewInResearch: '查看研究',
+    showAllRecognitions: '显示全部荣誉', noRecognitionMatch: '没有符合条件的荣誉。',
+    writingEyebrow: '写作', writingTitle: '文章与笔记', learningResources: '学习资源',
+    findMeOnline: '在线主页', findMeSubtitle: '在以下平台了解更多', copyEmail: '复制邮箱', emailCopied: '邮箱已复制',
+    backToTop: '返回顶部', curriculumVitae: '个人简历',
+  },
+  projectFilters: { all: '全部作品', xr: 'XR 与智能眼镜', ai: 'AI 安全与机器学习', quantum: '量子计算' },
+  recognitionTabs: { all: '全部', fellowships: '奖学金', schools: '课程', competitions: '竞赛', education: '教育' },
+  projectSummaries: BASE_TRANSLATIONS.en.projectSummaries,
+  researchSummaries: BASE_TRANSLATIONS.en.researchSummaries,
+  researchStatuses: BASE_TRANSLATIONS.en.researchStatuses,
+  lightbox: { contribution: '个人贡献', outcome: '成果', toolsStack: '工具与技术', askAiAboutProject: '向 AI 询问此项目' },
+  cvModal: { title: '个人简历', print: '打印', downloadPdf: '下载 PDF', experience: '经历', publications: '论文', fellowships: '奖学金', awards: '奖项', education: '教育背景' },
+  contactForm: {
+    ...BASE_TRANSLATIONS.en.contactForm,
+    eyebrow: '联系', title: '开启对话', intro: '欢迎交流 XR、研究、合作或工作机会。', typicalTopics: '常见话题', typicalTopicsBody: 'XR 与智能眼镜、人工智能、研究合作和技术机会。',
+    directInbox: '直接发送邮件', nameLabel: '姓名', namePlaceholder: '您的姓名', emailLabel: '邮箱', emailPlaceholder: 'you@example.com',
+    topicLabel: '主题', topics: ['XR 合作', '研究合作', '工作机会', '其他'], messageLabel: '留言', messagePlaceholder: '请告诉我您想讨论的内容……',
+    sendButton: '发送消息', sendingButton: '正在发送……', deliveredNote: '消息已发送。', sentTitle: '感谢您的联系', sentBody: '我会尽快回复。', sendAnother: '发送另一条消息',
+    errorNetwork: '发送失败，请重试。', openMailto: '使用邮件应用发送', errNameShort: '请输入姓名。', errNameLong: '姓名过长。', errEmailInvalid: '请输入有效邮箱。', errMsgShort: '请再补充一些内容。', errMsgLong: '消息过长。',
+  },
+  aiStudio: { ...BASE_TRANSLATIONS.en.aiStudio, launcher: '询问 Ashish AI', title: 'AI 助手', tabChat: '对话', tabRoleFit: '职位匹配', tabAudioBrief: '语音简介', placeholderChat: '输入问题……', listen: '收听', stopVoice: '停止语音', copy: '复制', retry: '重试' },
+};
+
+export const TRANSLATIONS: Record<LanguageCode, PortfolioTranslations> = {
+  ...BASE_TRANSLATIONS,
+  'zh-CN': chineseUi,
+};
+
 function isSupportedLanguage(value: string | null): value is LanguageCode {
   return (
     value === 'en' ||
@@ -1831,7 +1886,8 @@ function isSupportedLanguage(value: string | null): value is LanguageCode {
     value === 'de' ||
     value === 'fr' ||
     value === 'ja' ||
-    value === 'pt'
+    value === 'pt' ||
+    value === 'zh-CN'
   );
 }
 

@@ -1278,7 +1278,7 @@ export default function App() {
                     {FOCUS_AREAS.map((area, idx) => {
                       const isActive = activeScene === idx;
                       const locArea =
-                        language === 'en' || language === 'en-US'
+                        language === 'en' || language === 'en-US' || language === 'zh-CN'
                           ? area
                           : FOCUS_AREAS_BY_LANG[language]?.[idx] ?? area;
                       return (
@@ -1317,7 +1317,7 @@ export default function App() {
                   <ul className="mt-3 space-y-2.5">
                     {RESEARCH_INTERESTS.map((interest, idx) => {
                       const locInterest =
-                        language === 'en' || language === 'en-US'
+                        language === 'en' || language === 'en-US' || language === 'zh-CN'
                           ? interest
                           : RESEARCH_INTERESTS_BY_LANG[language]?.[idx] ?? interest;
                       return (

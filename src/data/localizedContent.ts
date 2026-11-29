@@ -11,7 +11,7 @@ import type {
 } from './portfolioData';
 import type { LanguageCode } from './translations';
 
-type NonEnglishLang = Exclude<LanguageCode, 'en' | 'en-US'>;
+type NonEnglishLang = Exclude<LanguageCode, 'en' | 'en-US' | 'zh-CN'>;
 
 function toUsEnglish(text: string): string {
   return text
@@ -49,6 +49,7 @@ export const COUNTRY_NAMES_BY_LANG: Record<LanguageCode, Record<CountryCode, str
     GB: 'Reino Unido',
     PT: 'Portugal',
     FR: 'Francia',
+    CN: 'China',
   },
   de: {
     IN: 'Indien',
@@ -63,6 +64,7 @@ export const COUNTRY_NAMES_BY_LANG: Record<LanguageCode, Record<CountryCode, str
     GB: 'Vereinigtes Königreich',
     PT: 'Portugal',
     FR: 'Frankreich',
+    CN: 'China',
   },
   ja: {
     IN: 'インド',
@@ -77,6 +79,7 @@ export const COUNTRY_NAMES_BY_LANG: Record<LanguageCode, Record<CountryCode, str
     GB: 'イギリス',
     PT: 'ポルトガル',
     FR: 'フランス',
+    CN: '中国',
   },
   pt: {
     IN: 'Índia',
@@ -91,6 +94,7 @@ export const COUNTRY_NAMES_BY_LANG: Record<LanguageCode, Record<CountryCode, str
     GB: 'Reino Unido',
     PT: 'Portugal',
     FR: 'França',
+    CN: 'China',
   },
   fr: {
     IN: 'Inde',
@@ -105,6 +109,11 @@ export const COUNTRY_NAMES_BY_LANG: Record<LanguageCode, Record<CountryCode, str
     GB: 'Royaume-Uni',
     PT: 'Portugal',
     FR: 'France',
+    CN: 'Chine',
+  },
+  'zh-CN': {
+    IN: '印度', DE: '德国', JP: '日本', US: '美国', IT: '意大利', PL: '波兰',
+    AE: '阿联酋', ES: '西班牙', EE: '爱沙尼亚', GB: '英国', PT: '葡萄牙', FR: '法国', CN: '中国',
   },
 };
 
@@ -120,6 +129,7 @@ export const METRIC_VALUES_BY_LANG: Record<LanguageCode, [string, string, string
   ja: ['4 論文', 'Top 100', '最優秀賞', '2,821'],
   pt: ['4 Artigos', 'Top 100', '1º Prêmio', '2.821'],
   fr: ['4 Articles', 'Top 100', '1er Prix', '2 821'],
+  'zh-CN': ['4 篇论文', '前 100', '一等奖', '2,821'],
 };
 
 interface ReelSceneTranslation {
@@ -295,6 +305,7 @@ export function getLocalizedReelScene(
   scene: AnimeReelScene,
   lang: LanguageCode
 ): AnimeReelScene {
+  if (lang === 'zh-CN') return scene;
   if (lang === 'en') return scene;
   if (lang === 'en-US') {
     return {
@@ -432,7 +443,7 @@ export const SKILL_GROUPS_BY_LANG: Record<
 };
 
 export function getLocalizedSkillGroups(groups: SkillGroup[], lang: LanguageCode): SkillGroup[] {
-  if (lang === 'en' || lang === 'en-US') return groups;
+  if (lang === 'en' || lang === 'en-US' || lang === 'zh-CN') return groups;
   const loc = SKILL_GROUPS_BY_LANG[lang];
   return groups.map((g, i) => (loc[i] ? { ...g, ...loc[i] } : g));
 }
@@ -906,7 +917,7 @@ const PROJECTS_TRANSLATIONS: Record<NonEnglishLang, Record<string, ProjectLocali
 };
 
 export function getLocalizedProject(project: ProjectItem, lang: LanguageCode): ProjectItem {
-  if (lang === 'en') return project;
+  if (lang === 'en' || lang === 'zh-CN') return project;
   if (lang === 'en-US') {
     return {
       ...project,
@@ -1187,7 +1198,7 @@ const RESEARCH_TRANSLATIONS: Record<NonEnglishLang, Record<string, ResearchLocal
 };
 
 export function getLocalizedResearch(item: ResearchItem, lang: LanguageCode): ResearchItem {
-  if (lang === 'en') return item;
+  if (lang === 'en' || lang === 'zh-CN') return item;
   if (lang === 'en-US') {
     return {
       ...item,
@@ -1371,7 +1382,7 @@ const EXPERIENCES_TRANSLATIONS: Record<NonEnglishLang, Record<string, Experience
 };
 
 export function getLocalizedExperience(exp: ExperienceItem, lang: LanguageCode): ExperienceItem {
-  if (lang === 'en') return exp;
+  if (lang === 'en' || lang === 'zh-CN') return exp;
   if (lang === 'en-US') {
     return {
       ...exp,
@@ -2126,7 +2137,7 @@ export function getLocalizedRecognition(
   item: RecognitionItem,
   lang: LanguageCode
 ): RecognitionItem {
-  if (lang === 'en') return item;
+  if (lang === 'en' || lang === 'zh-CN') return item;
   if (lang === 'en-US') {
     return {
       ...item,
@@ -2179,7 +2190,7 @@ const WRITING_BY_LANG: Record<NonEnglishLang, { label: string; title: string }[]
 };
 
 export function getLocalizedWriting(items: WritingItem[], lang: LanguageCode): WritingItem[] {
-  if (lang === 'en' || lang === 'en-US') return items;
+  if (lang === 'en' || lang === 'en-US' || lang === 'zh-CN') return items;
   const loc = WRITING_BY_LANG[lang];
   return items.map((item, i) => (loc[i] ? { ...item, ...loc[i] } : item));
 }
@@ -2193,7 +2204,7 @@ const RESOURCES_BY_LANG: Record<NonEnglishLang, { label: string; title: string }
 };
 
 export function getLocalizedResources(items: WritingItem[], lang: LanguageCode): WritingItem[] {
-  if (lang === 'en' || lang === 'en-US') return items;
+  if (lang === 'en' || lang === 'en-US' || lang === 'zh-CN') return items;
   const loc = RESOURCES_BY_LANG[lang];
   return items.map((item, i) => (loc[i] ? { ...item, ...loc[i] } : item));
 }
@@ -2260,7 +2271,7 @@ export function getLocalizedProfileLinks(
   links: ProfileLink[],
   lang: LanguageCode
 ): ProfileLink[] {
-  if (lang === 'en' || lang === 'en-US') return links;
+  if (lang === 'en' || lang === 'en-US' || lang === 'zh-CN') return links;
   const loc = PROFILE_LINKS_BY_LANG[lang];
   return links.map((link, i) => ({
     ...link,
@@ -2494,5 +2505,14 @@ export const EXTRA_UI_BY_LANG: Record<LanguageCode, ExtraUiTranslations> = {
       `Présente en détail les travaux d’Ashish Kumar à ${venue} « ${title} » : quel problème ils résolvent, comment ils fonctionnent et pourquoi ils comptent.`,
     askProjectPrompt: (title) =>
       `Explique en détail l’architecture technique, la contribution et les résultats de « ${title} ».`,
+  },
+  'zh-CN': {
+    cvSubtitle: 'XR / 空间计算工程师与研究者 · 智能眼镜 · 以人为本的人工智能',
+    openToLabel: '求职意向', openToText: 'XR / 空间计算工程师与研究工程师 — 欧洲、日本及远程',
+    copyBibtex: '复制 BibTeX', bibtexCopied: 'BibTeX 已复制', rolePresets: [],
+    voiceLabels: { Kore: 'Kore · 温暖', Zephyr: 'Zephyr · 明亮', Fenrir: 'Fenrir · 深沉' },
+    optgroupPapers: '2026 年研究论文', optgroupProjects: '精选项目', voiceMetaLabel: '语音',
+    askPaperPrompt: (venue, title) => `介绍 Ashish Kumar 在 ${venue} 的研究《${title}》：它解决什么问题、如何实现、为何重要？`,
+    askProjectPrompt: (title) => `详细介绍“${title}”的技术架构、个人贡献与成果。`,
   },
 };

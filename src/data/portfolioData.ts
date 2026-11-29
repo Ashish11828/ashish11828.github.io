@@ -1002,6 +1002,12 @@ export const PROFILE_LINKS: ProfileLink[] = [
     href: 'https://medium.com/@akumar49139',
     icon: 'medium',
   },
+  {
+    label: 'DataScience Portfol.io',
+    detail: 'datascienceportfol.io/ak6358404',
+    href: 'https://www.datascienceportfol.io/ak6358404',
+    icon: 'resource',
+  },
 ];
 
 export const CV_PDF_URL = 'https://ashish11828.github.io/Ashish-Kumar-CV.pdf';
