@@ -414,9 +414,9 @@ export const RESEARCH_PUBLICATIONS: ResearchItem[] = [
     summary:
       'A hands-free Meta Quest system for spatial mapping, synchronized recording, and gesture or gaze-triggered capture with automatic metadata tagging tailored for analog habitat research.',
     status: 'Published',
-    dateNote: 'March 2026',
-    href: 'https://www.esa.int/ESA_Multimedia/Videos/2026/05/ESA_XR_Conference_2026',
-    linkLabel: 'ESA Conference',
+    dateNote: '17 March 2026 · Human-Machine Interactions 2 · 4:30–5:00 PM · Auditorium',
+    href: 'https://atpi.eventsair.com/esa-xr-conference/programme',
+    linkLabel: 'ESA XR Programme',
     kind: 'paper',
   },
   {

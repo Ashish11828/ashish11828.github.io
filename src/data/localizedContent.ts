@@ -967,8 +967,8 @@ const RESEARCH_TRANSLATIONS: Record<NonEnglishLang, Record<string, ResearchLocal
       summary:
         'Sistema manos libres en Meta Quest para mapeo espacial, grabación sincronizada y captura activada por gestos o mirada con etiquetado automático de metadatos para investigación en hábitats análogos.',
       status: 'Publicado',
-      dateNote: 'Marzo 2026',
-      linkLabel: 'Conferencia ESA',
+      dateNote: '17 de marzo de 2026 · Interacciones Humano-Máquina 2 · 16:30–17:00 · Auditorio',
+      linkLabel: 'Programa ESA XR',
     },
     'aivr-2026': {
       title: 'Descarbonizando el Metaverso: Diseño Sostenible de Sistemas para Entornos Responsivos Multimodales XR, IA e IoT',
@@ -1014,8 +1014,8 @@ const RESEARCH_TRANSLATIONS: Record<NonEnglishLang, Record<string, ResearchLocal
       summary:
         'Freihändiges Meta-Quest-System für räumliches Mapping, synchronisierte Aufzeichnung und Gesten-/Blick-Erfassung mit automatischem Metadaten-Tagging für Analoghabitat-Forschung.',
       status: 'Veröffentlicht',
-      dateNote: 'März 2026',
-      linkLabel: 'ESA-Konferenz',
+      dateNote: '17. März 2026 · Mensch-Maschine-Interaktionen 2 · 16:30–17:00 · Auditorium',
+      linkLabel: 'ESA-XR-Programm',
     },
     'aivr-2026': {
       title: 'Dekarbonisierung des Metaversums: Nachhaltiges Systemdesign für multimodale XR-, KI- und IoT-Umgebungen',
@@ -1061,8 +1061,8 @@ const RESEARCH_TRANSLATIONS: Record<NonEnglishLang, Record<string, ResearchLocal
       summary:
         'アナログ居住施設での研究向けに、空間マッピング、同期記録、ジェスチャー・視線トリガー撮影と自動メタデータ付与を実現するハンズフリーMeta Questシステム。',
       status: '公開済み',
-      dateNote: '2026年3月',
-      linkLabel: 'ESA 学会ページ',
+      dateNote: '2026年3月17日 · ヒューマン・マシン・インタラクション 2 · 16:30–17:00 · 講堂',
+      linkLabel: 'ESA XRプログラム',
     },
     'aivr-2026': {
       title: 'メタバースの脱炭素化：マルチモーダルXR・AI・IoT応答環境のための持続可能システム設計',
@@ -1108,8 +1108,8 @@ const RESEARCH_TRANSLATIONS: Record<NonEnglishLang, Record<string, ResearchLocal
       summary:
         'Sistema sem as mãos no Meta Quest para mapeamento espacial, gravação sincronizada e captura por gestos ou olhar com metadados automáticos para pesquisa em habitats análogos.',
       status: 'Publicado',
-      dateNote: 'Março de 2026',
-      linkLabel: 'Conferência ESA',
+      dateNote: '17 de março de 2026 · Interações Humano-Máquina 2 · 16:30–17:00 · Auditório',
+      linkLabel: 'Programa ESA XR',
     },
     'aivr-2026': {
       title: 'Descarbonizando o Metaverso: Design Sustentável de Sistemas para Ambientes Responsivos Multimodais de XR, IA e IoT',
@@ -1155,8 +1155,8 @@ const RESEARCH_TRANSLATIONS: Record<NonEnglishLang, Record<string, ResearchLocal
       summary:
         'Système mains libres sur Meta Quest combinant cartographie spatiale, enregistrement synchronisé et capture par gestes ou regard avec balisage automatique de métadonnées pour habitats analogues.',
       status: 'Publié',
-      dateNote: 'Mars 2026',
-      linkLabel: 'Conférence ESA',
+      dateNote: '17 mars 2026 · Interactions humain-machine 2 · 16 h 30–17 h · Auditorium',
+      linkLabel: 'Programme ESA XR',
     },
     'aivr-2026': {
       title: 'Décarboner le Métavers : Conception Durable de Systèmes pour Environnements Réactifs Multimodaux XR, IA et IoT',
