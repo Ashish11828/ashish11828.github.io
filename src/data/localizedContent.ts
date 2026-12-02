@@ -122,14 +122,14 @@ export function getLocalizedCountryName(code: CountryCode, lang: LanguageCode): 
 }
 
 export const METRIC_VALUES_BY_LANG: Record<LanguageCode, [string, string, string, string]> = {
-  en: ['4 Papers', 'Top 100', '1st Prize', '2,821'],
-  'en-US': ['4 Papers', 'Top 100', '1st Prize', '2,821'],
-  es: ['4 Artículos', 'Top 100', '1.er Premio', '2,821'],
-  de: ['4 Paper', 'Top 100', '1. Preis', '2.821'],
-  ja: ['4 論文', 'Top 100', '最優秀賞', '2,821'],
-  pt: ['4 Artigos', 'Top 100', '1º Prêmio', '2.821'],
-  fr: ['4 Articles', 'Top 100', '1er Prix', '2 821'],
-  'zh-CN': ['4 篇论文', '前 100', '一等奖', '2,821'],
+  en: ['4 Papers', 'Top 100', '1st Prize', '2,998'],
+  'en-US': ['4 Papers', 'Top 100', '1st Prize', '2,998'],
+  es: ['4 Artículos', 'Top 100', '1.er Premio', '2.998'],
+  de: ['4 Paper', 'Top 100', '1. Preis', '2.998'],
+  ja: ['4 論文', 'Top 100', '最優秀賞', '2,998'],
+  pt: ['4 Artigos', 'Top 100', '1º Prêmio', '2.998'],
+  fr: ['4 Articles', 'Top 100', '1er Prix', '2 998'],
+  'zh-CN': ['4 篇论文', '前 100', '一等奖', '2,998'],
 };
 
 interface ReelSceneTranslation {
@@ -1540,7 +1540,7 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       metaLeft: 'CodeChef · India',
       title: 'Solucionador de Problemas — Insignia Diamante',
       description: 'Práctica constante en programación competitiva en estructuras de datos, grafos y programación dinámica.',
-      outcome: '2,821 Resueltos',
+      outcome: '2.998 Resueltos',
     },
     'rec-science-expo': {
       metaLeft: 'GITAM · India · 2019',
@@ -1678,7 +1678,7 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       metaLeft: 'CodeChef · Indien',
       title: 'Problemlöser — Diamond-Abzeichen',
       description: 'Kontinuierliches Wettkampfprogrammieren in Datenstrukturen, Graphenalgorithmen und dynamischer Programmierung.',
-      outcome: '2.821 gelöst',
+      outcome: '2.998 gelöst',
     },
     'rec-science-expo': {
       metaLeft: 'GITAM · Indien · 2019',
@@ -1816,7 +1816,7 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       metaLeft: 'CodeChef · インド',
       title: '競技プログラミング — ダイヤモンドバッジ',
       description: 'データ構造、グラフアルゴリズム、動的計画法にわたる継続的な問題解決実績。',
-      outcome: '2,821問解答',
+      outcome: '2,998問解答',
     },
     'rec-science-expo': {
       metaLeft: 'GITAM · インド · 2019',
@@ -1954,7 +1954,7 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       metaLeft: 'CodeChef · Índia',
       title: 'Solucionador de Problemas — Insígnia Diamante',
       description: 'Prática contínua em programação competitiva com estruturas de dados, grafos e programação dinâmica.',
-      outcome: '2.821 Resolvidos',
+      outcome: '2.998 Resolvidos',
     },
     'rec-science-expo': {
       metaLeft: 'GITAM · Índia · 2019',
@@ -2092,7 +2092,7 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       metaLeft: 'CodeChef · Inde',
       title: 'Résolveur de Problèmes — Badge Diamant',
       description: 'Pratique soutenue en programmation compétitive : structures de données, graphes et programmation dynamique.',
-      outcome: '2 821 Résolus',
+      outcome: '2 998 Résolus',
     },
     'rec-science-expo': {
       metaLeft: 'GITAM · Inde · 2019',
@@ -2216,7 +2216,7 @@ const PROFILE_LINKS_BY_LANG: Record<NonEnglishLang, { label?: string; detail?: s
     {},
     {},
     { detail: 'Publicaciones y citas' },
-    { detail: 'codechef.com/users/ashish_q121 · 2,821 resueltos' },
+    { detail: 'codechef.com/users/ashish_q121 · 2.998 resueltos' },
     { detail: 'Implementaciones de algoritmos ML desde cero' },
     {},
     {},
@@ -2227,7 +2227,7 @@ const PROFILE_LINKS_BY_LANG: Record<NonEnglishLang, { label?: string; detail?: s
     {},
     {},
     { detail: 'Publikationen & Zitationen' },
-    { detail: 'codechef.com/users/ashish_q121 · 2.821 gelöst' },
+    { detail: 'codechef.com/users/ashish_q121 · 2.998 gelöst' },
     { detail: 'First-Principles-ML-Algorithmenimplementierungen' },
     {},
     {},
@@ -2238,7 +2238,7 @@ const PROFILE_LINKS_BY_LANG: Record<NonEnglishLang, { label?: string; detail?: s
     {},
     {},
     { detail: '論文・引用一覧' },
-    { detail: 'codechef.com/users/ashish_q121 · 2,821問解答' },
+    { detail: 'codechef.com/users/ashish_q121 · 2,998問解答' },
     { detail: '基礎からの機械学習アルゴリズム実装' },
     {},
     {},
@@ -2249,7 +2249,7 @@ const PROFILE_LINKS_BY_LANG: Record<NonEnglishLang, { label?: string; detail?: s
     {},
     {},
     { detail: 'Publicações e citações' },
-    { detail: 'codechef.com/users/ashish_q121 · 2.821 resolvidos' },
+    { detail: 'codechef.com/users/ashish_q121 · 2.998 resolvidos' },
     { detail: 'Implementações de algoritmos de ML do zero' },
     {},
     {},
@@ -2260,7 +2260,7 @@ const PROFILE_LINKS_BY_LANG: Record<NonEnglishLang, { label?: string; detail?: s
     {},
     {},
     { detail: 'Publications & citations' },
-    { detail: 'codechef.com/users/ashish_q121 · 2 821 résolus' },
+    { detail: 'codechef.com/users/ashish_q121 · 2 998 résolus' },
     { detail: 'Implémentations d’algorithmes ML de zéro' },
     {},
     {},

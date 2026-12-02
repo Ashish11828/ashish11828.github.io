@@ -112,7 +112,7 @@ export const PROOF_METRICS = [
     detail: '₹50,000 Mentor Winner · 100/100 Japan coding',
   },
   {
-    value: '2,821',
+    value: '2,998',
     label: 'Problems Solved',
     detail: 'CodeChef Diamond badge',
   },
@@ -850,7 +850,7 @@ export const RECOGNITIONS: RecognitionItem[] = [
     symbols: [{ src: '/src/assets/symbols/codechef.png', alt: 'CodeChef official symbol' }],
     title: 'Problem Solver — Diamond Badge',
     description: 'Sustained competitive programming practice across data structures, graph algorithms, and dynamic programming.',
-    outcome: '2,821 Solved',
+    outcome: '2,998 Solved',
     href: 'https://www.codechef.com/users/ashish_q121',
   },
   // Education & Training
@@ -980,7 +980,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
   },
   {
     label: 'CodeChef',
-    detail: 'codechef.com/users/ashish_q121 · 2,821 solved',
+    detail: 'codechef.com/users/ashish_q121 · 2,998 solved',
     href: 'https://www.codechef.com/users/ashish_q121',
     icon: 'codechef',
   },
