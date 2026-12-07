@@ -82,7 +82,6 @@ import {
   RESEARCH_PUBLICATIONS,
   SKILL_GROUPS,
   WRITING_ITEMS,
-  XR_BOOTCAMP_PRESS_ARTICLES,
   type ProjectCategory,
   type ProjectItem,
   type RecognitionItem,
@@ -2036,69 +2035,6 @@ export default function App() {
                 </ul>
               </div>
 
-              {/* Verified Press & Industry News Coverage for XR Bootcamp */}
-              <div className="rounded-2xl border border-[#E6DFD5]/78 bg-[#FFFFFF]/78 p-6 backdrop-blur-md sm:p-8 dark:border-white/12 dark:bg-[#0B1020]/74">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C83E4D] dark:text-[#F47292]">
-                      <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Global XR Academy &amp; Press</span>
-                    </p>
-                    <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#171C28] dark:text-[#F3F6FC]">
-                      XR Bootcamp in the News
-                    </h3>
-                    <p className="mt-1 text-sm text-[#525C6E] dark:text-[#9CA8BE]">
-                      Press releases and industry coverage covering XR Bootcamp scholarships, Pearson VR partnerships, Meta Presence Platform programs, and global XR &amp; AI hackathons.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <OrgSymbol
-                      symbol={{ src: '/src/assets/symbols/xr_bootcamp.png', alt: 'XR Bootcamp official symbol' }}
-                      size="sm"
-                    />
-                    <OrgSymbol
-                      symbol={{ alt: 'Unity official symbol', iconKey: 'unity' }}
-                      size="sm"
-                    />
-                    <OrgSymbol
-                      symbol={{ src: '/src/assets/symbols/meta.svg', alt: 'Meta official symbol' }}
-                      size="sm"
-                    />
-                  </div>
-                </div>
-
-                <ul className="mt-6 divide-y divide-[#EFEAE1] border-t border-[#EFEAE1] dark:divide-[#1E2840] dark:border-[#1E2840]">
-                  {XR_BOOTCAMP_PRESS_ARTICLES.map((article) => (
-                    <li key={article.id}>
-                      <a
-                        href={article.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group -mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-3.5 transition-colors hover:bg-[#F7F3EC]/80 dark:hover:bg-[#172036]/70"
-                      >
-                        <div className="min-w-0">
-                          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#525C6E] dark:text-[#9CA8BE]">
-                            <span className="font-semibold text-[#171C28] dark:text-[#E2E8F5]">
-                              {article.outlet}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span>{article.milestone}</span>
-                            <span aria-hidden="true">·</span>
-                            <span className="tabular-nums">{article.date}</span>
-                          </p>
-                          <p className="mt-0.5 font-display text-[15px] font-semibold leading-snug text-[#171C28] group-hover:text-[#C83E4D] transition-colors dark:text-[#F3F6FC] dark:group-hover:text-[#FFA3BC]">
-                            {article.title}
-                          </p>
-                        </div>
-                        <ArrowUpRight
-                          className="h-4 w-4 shrink-0 text-[#525C6E] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C83E4D] dark:text-[#9CA8BE] dark:group-hover:text-[#FFA3BC]"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </div>
 

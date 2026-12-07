@@ -1577,57 +1577,6 @@ export const XROS_PRESS_ARTICLES: PressArticleItem[] = [
   },
 ];
 
-export const XR_BOOTCAMP_PRESS_ARTICLES: PressArticleItem[] = [
-  {
-    id: 'xrb-sensai-hack-2025',
-    outlet: 'XR Bootcamp Newsroom',
-    date: 'Jan 2026',
-    milestone: 'Global XR & AI Hackathon',
-    title: 'SensAI Hack World Tour 2025: Cologne, Barcelona & San Francisco — 80 XR AI Projects, 353 Hackers',
-    href: 'https://xrbootcamp.com/sensai-hack-world-tour-2025/',
-  },
-  {
-    id: 'xrb-global-xr-hack-2024',
-    outlet: 'XR Bootcamp Press Release',
-    date: 'Oct 2024',
-    milestone: 'Meta & Industry Partners',
-    title: 'Global XR & AI Hack 2024: 4 Cities, 520 Hackers, 120 AI & XR Apps',
-    href: 'https://xrbootcamp.com/global-xr-hack-2024/',
-  },
-  {
-    id: 'xrb-beyond-inclusion',
-    outlet: 'XR Bootcamp × Unity & Meta',
-    date: 'Nov 2023',
-    milestone: 'Scholarship Program',
-    title: 'Beyond Inclusion Scholarship to Increase Diversity in XR',
-    href: 'https://xrbootcamp.com/xrbootcamp-beyond-inclusion-scholarship/',
-  },
-  {
-    id: 'xrb-meta-presence',
-    outlet: 'XR Bootcamp × Meta',
-    date: 'Nov 2023',
-    milestone: 'Meta Presence Platform',
-    title: 'Build Your Mixed Reality Game and Publish on Meta’s App Lab',
-    href: 'https://xrbootcamp.com/meta-presence-platform/',
-  },
-  {
-    id: 'xrb-pearson-newsroom',
-    outlet: 'Pearson plc Newsroom',
-    date: 'Jan 2023',
-    milestone: 'Enterprise Partnership',
-    title: 'Pearson and XR Bootcamp Partner to Create Flagship VR Prototypes',
-    href: 'https://plc.pearson.com/en-GB/news-and-insights/news/pearson-and-xr-bootcamp-partner-create-flagship-vr-prototypes',
-  },
-  {
-    id: 'xrb-vrara-training',
-    outlet: 'VR/AR Association (VRARA)',
-    date: 'Ecosystem Partner',
-    milestone: 'Industry News',
-    title: 'VRARA Training Program & Global XR Developer Ecosystem News',
-    href: 'https://www.thevrara.com/news2/category/VRARA+Training+Program',
-  },
-];
-
 export const LEARNING_RESOURCES: WritingItem[] = [
   {
     label: 'AI Practice',
