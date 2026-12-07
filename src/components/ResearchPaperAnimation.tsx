@@ -1,5 +1,7 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { Expand, X } from 'lucide-react';
 
 export type ResearchPaperId =
   | 'esa-xr-2026'
@@ -11,422 +13,268 @@ export type ResearchPaperId =
 interface ResearchPaperAnimationProps {
   paperId: string;
   paused: boolean;
+  title?: string;
+  venue?: string;
 }
 
+interface AnimeResearchPlate {
+  src: string;
+  alt: string;
+  caption: string;
+  motionClass: string;
+  fallbackGradient: string;
+  accentColor: string;
+}
+
+const ANIME_RESEARCH_PLATES: Record<ResearchPaperId, AnimeResearchPlate> = {
+  'esa-xr-2026': {
+    src: '/src/assets/images/research_esa_xr_analog_1796557277308.jpg',
+    alt: 'Makoto Shinkai inspired twilight space analog crater terrain with glowing geodesic habitat dome and mixed-reality terrain contours',
+    caption: 'Space Analog MR',
+    motionClass: 'anime-kenburns-1',
+    fallbackGradient: 'from-[#0D1630] via-[#1E274D] to-[#5A2F49]',
+    accentColor: '#9CE2FF',
+  },
+  'aivr-2026': {
+    src: '/src/assets/images/research_aivr_sustainable_xr_1796557277650.jpg',
+    alt: 'Makoto Shinkai inspired twilight Kobe coastal botanical glass pavilion woven with luminous jade and golden spatial energy streams',
+    caption: 'Sustainable XR · Kobe',
+    motionClass: 'anime-kenburns-2',
+    fallbackGradient: 'from-[#071A24] via-[#0F2A36] to-[#173A3C]',
+    accentColor: '#7AE7BC',
+  },
+  'icmlai-2026': {
+    src: '/src/assets/images/research_icmlai_neural_glasses_1796557278092.jpg',
+    alt: 'Makoto Shinkai inspired sunset window study with minimalist smart glasses reflecting glowing rose and sky-blue neural wave filaments',
+    caption: 'Neural Smart Glasses',
+    motionClass: 'anime-kenburns-3',
+    fallbackGradient: 'from-[#1B1836] via-[#3A274A] to-[#6E3B56]',
+    accentColor: '#FFB5C8',
+  },
+  'xrm-2026': {
+    src: '/src/assets/images/research_xrm_ideation_mr_1796557279765.jpg',
+    alt: 'Makoto Shinkai inspired golden-hour creative studio with floating rose-gold crystal mind-map branches and holographic sketch boards',
+    caption: 'Spatial Ideation MR',
+    motionClass: 'anime-kenburns-4',
+    fallbackGradient: 'from-[#241B35] via-[#472B3F] to-[#74423C]',
+    accentColor: '#FFE09E',
+  },
+  'vr-summit-2026': {
+    src: '/src/assets/images/research_vr_summit_medcaresnap_1796557280111.jpg',
+    alt: 'Makoto Shinkai inspired European university courtyard at golden twilight with luminous emerald and coral spatial AR rescue guidance arcs',
+    caption: 'Spatial AR Cardiac Demo',
+    motionClass: 'anime-kenburns-1',
+    fallbackGradient: 'from-[#101C30] via-[#1C3346] to-[#4E3548]',
+    accentColor: '#7AE7BC',
+  },
+};
+
 /**
- * Compact, domain-authentic animated schematic preview tailored to each of Ashish's
- * 2026 research papers and demonstrations. Uses smooth compositor animations and
- * respects the global Play/Pause reel control.
+ * Makoto Shinkai & Studio Ghibli-inspired animated anime artwork plates for each
+ * of Ashish's 2026 research papers and live demonstrations. Combines smooth
+ * compositor-only camera drift, delicate optical overlays, zero-broken-image fallback,
+ * and a click-to-expand high-resolution lightbox view.
  */
 export const ResearchPaperAnimation: React.FC<ResearchPaperAnimationProps> = ({
   paperId,
   paused,
+  title,
+  venue,
 }) => {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative mt-3 h-[112px] w-full max-w-[240px] overflow-hidden rounded-xl border border-[#D8CFC2]/90 bg-gradient-to-br from-[#0B1224] via-[#121D37] to-[#1A223B] shadow-inner transition-colors duration-200 group-hover:border-[#C83E4D]/65 dark:border-white/14 dark:group-hover:border-[#F47292]/65"
-    >
-      {/* Subtle architectural grid backdrop */}
-      <svg
-        viewBox="0 0 240 112"
-        className="absolute inset-0 h-full w-full opacity-20"
-        fill="none"
-      >
-        <defs>
-          <pattern
-            id={`grid-${paperId}`}
-            width="16"
-            height="16"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M16 0H0V16"
-              stroke="rgba(220,232,255,0.35)"
-              strokeWidth="0.6"
-            />
-          </pattern>
-        </defs>
-        <rect width="240" height="112" fill={`url(#grid-${paperId})`} />
-      </svg>
+  const [imgError, setImgError] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
-      {/* 1. ESA XR 2026: Mixed-Reality Camera Interface for Space Analog Missions */}
+  const plate =
+    ANIME_RESEARCH_PLATES[paperId as ResearchPaperId] ??
+    ANIME_RESEARCH_PLATES['esa-xr-2026'];
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpanded(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [expanded]);
+
+  const renderKineticOverlay = () => (
+    <>
+      {/* Subtle Shinkai golden-hour / twilight rim bloom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_80%_18%,rgba(255,214,227,0.22),transparent_50%)]"
+      />
+
+      {/* Delicate domain-matched kinetic optical accent */}
       {paperId === 'esa-xr-2026' && (
-        <svg viewBox="0 0 240 112" className="relative z-10 h-full w-full" fill="none">
-          {/* Planetary analog terrain horizon */}
-          <path
-            d="M0 88 Q42 72 86 80 T174 74 T240 84 L240 112 L0 112 Z"
-            fill="rgba(56, 114, 178, 0.22)"
-          />
-          <path
-            d="M0 88 Q42 72 86 80 T174 74 T240 84"
-            stroke="rgba(130, 212, 255, 0.65)"
-            strokeWidth="1.2"
-          />
-          {/* Subtle analog dome silhouette */}
-          <path
-            d="M162 76 A18 14 0 0 1 198 76 Z"
-            stroke="rgba(255, 216, 168, 0.7)"
-            fill="rgba(255, 216, 168, 0.12)"
-            strokeWidth="1"
-          />
-          {/* MR Camera viewfinder frame */}
-          <g stroke="rgba(255,255,255,0.6)" strokeWidth="1.2" strokeLinecap="round">
-            <path d="M18 22h11M18 22v11" />
-            <path d="M222 22h-11M222 22v11" />
-            <path d="M18 92h11M18 92v-11" />
-            <path d="M222 92h-11M222 92v-11" />
-          </g>
-          {/* Gaze-tracking capture reticle gliding across analog terrain */}
-          <motion.g
-            animate={
-              paused
-                ? { x: 0, y: 0 }
-                : { x: [-26, 36, 10, -26], y: [4, -10, 8, 4] }
-            }
-            transition={{ duration: 6.4, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <circle
-              cx="116"
-              cy="54"
-              r="14"
-              stroke="rgba(255, 164, 188, 0.9)"
-              strokeWidth="1.3"
-              strokeDasharray="4 3"
-            />
-            <circle cx="116" cy="54" r="3" fill="#FFD1E0" />
-            <path
-              d="M116 35v5M116 68v5M97 54h5M130 54h5"
-              stroke="rgba(255, 200, 218, 0.85)"
-              strokeWidth="1.1"
-            />
-            {/* Expanding shutter capture pulse */}
-            <motion.circle
-              cx="116"
-              cy="54"
-              r="14"
-              stroke="rgba(148, 224, 255, 0.85)"
-              strokeWidth="1"
-              style={{ originX: '116px', originY: '54px' }}
-              animate={
-                paused
-                  ? { scale: 1, opacity: 0.35 }
-                  : { scale: [0.9, 1.85], opacity: [0.85, 0] }
-              }
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
-            />
-          </motion.g>
-          {/* Capture metadata tag and synchronization state */}
-          <motion.g
-            animate={paused ? { opacity: 0.8 } : { opacity: [0.45, 1, 0.45] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <rect x="28" y="28" width="44" height="3.5" rx="1.75" fill="rgba(148, 224, 255, 0.78)" />
-            <rect x="28" y="35" width="30" height="3" rx="1.5" fill="rgba(255, 198, 215, 0.65)" />
-            <text x="28" y="48" fill="#EAF5FF" fontSize="5.5" fontFamily="monospace">AUTO-TAG · SYNC</text>
-          </motion.g>
-        </svg>
+        <motion.div
+          aria-hidden="true"
+          animate={paused ? { x: '-10%' } : { x: ['-120%', '220%'] }}
+          transition={{ duration: 5.5, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-transparent via-[#9CE2FF]/25 to-transparent"
+        />
       )}
 
-      {/* 2. AIVR 2026: Decarbonizing the Metaverse (XR + AI + IoT Sustainable System) */}
       {paperId === 'aivr-2026' && (
-        <svg viewBox="0 0 240 112" className="relative z-10 h-full w-full" fill="none">
-          {/* Circular sustainable energy-loop orbit linking XR, AI, and IoT */}
-          <motion.circle
-            cx="120"
-            cy="56"
-            r="34"
-            stroke="rgba(98, 214, 168, 0.65)"
-            strokeWidth="1.4"
-            strokeDasharray="7 5"
-            style={{ originX: '120px', originY: '56px' }}
-            animate={paused ? { rotate: 0 } : { rotate: 360 }}
-            transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.circle
-            cx="120"
-            cy="56"
-            r="22"
-            stroke="rgba(255, 206, 148, 0.45)"
-            strokeWidth="1.1"
-            strokeDasharray="4 4"
-            style={{ originX: '120px', originY: '56px' }}
-            animate={paused ? { rotate: 0 } : { rotate: -360 }}
-            transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-          />
-          {/* Leaf / decarbonized core */}
-          <motion.path
-            d="M120 43 C129 47 131 58 120 68 C109 58 111 47 120 43 Z"
-            fill="rgba(98, 214, 168, 0.3)"
-            stroke="#7AE7BC"
-            strokeWidth="1.3"
-            style={{ originX: '120px', originY: '56px' }}
-            animate={paused ? { scale: 1 } : { scale: [0.95, 1.07, 0.95] }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <path d="M120 48 V65" stroke="#B7F7DC" strokeWidth="1" />
-
-          {/* Coupled XR, AI, and IoT subsystems feed an energy-aware control core */}
-          {[
-            { cx: 64, cy: 36, label: 'XR', color: '#FFA3BC' },
-            { cx: 176, cy: 36, label: 'AI', color: '#9BD7FF' },
-            { cx: 176, cy: 78, label: 'IoT', color: '#7AE7BC' },
-          ].map((node, i) => (
-            <g key={node.label}>
-              <motion.line
-                x1={node.cx}
-                y1={node.cy}
-                x2="120"
-                y2="56"
-                stroke={node.color}
-                strokeOpacity="0.45"
-                strokeWidth="1.1"
-                strokeDasharray="4 4"
-                animate={paused ? { strokeDashoffset: 0 } : { strokeDashoffset: [-24, 0] }}
-                transition={{ duration: 2.6 + i * 0.4, repeat: Infinity, ease: 'linear' }}
-              />
-              <circle
-                cx={node.cx}
-                cy={node.cy}
-                r="11"
-                fill="rgba(11, 18, 36, 0.9)"
-                stroke={node.color}
-                strokeWidth="1.2"
-              />
-              <text
-                x={node.cx}
-                y={node.cy + 3.2}
-                textAnchor="middle"
-                fill="#EEF4FF"
-                fontSize="8"
-                fontFamily="monospace"
-                fontWeight="600"
-              >
-                {node.label}
-              </text>
-            </g>
-          ))}
-          {/* Directional energy trend cue, without implying a measured result */}
-          <motion.path
-            d="M28 92 Q48 86 62 75 T92 68"
-            stroke="#7AE7BC"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            animate={paused ? { opacity: 0.85 } : { opacity: [0.45, 1, 0.45] }}
-            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </svg>
+        <motion.div
+          aria-hidden="true"
+          animate={paused ? { opacity: 0.35 } : { opacity: [0.18, 0.52, 0.18] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_52%_58%,rgba(122,231,188,0.28),transparent_56%)]"
+        />
       )}
 
-      {/* 3. ICMLAI 2026: Neural-sensing input paired with smart-glasses context */}
       {paperId === 'icmlai-2026' && (
-        <svg viewBox="0 0 240 112" className="relative z-10 h-full w-full" fill="none">
-          {/* Abstract neural-sensing signal; no specific sensor modality is implied */}
-          <motion.path
-            d="M14 56 Q28 32 42 56 T70 56 T98 56 T126 56 T154 56 T182 56 T210 56 T228 56"
-            stroke="rgba(255, 163, 188, 0.72)"
-            strokeWidth="1.4"
-            strokeDasharray="10 5"
-            animate={paused ? { strokeDashoffset: 0 } : { strokeDashoffset: [-45, 0] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.path
-            d="M14 62 Q32 82 50 62 T86 62 T122 62 T158 62 T194 62 T228 62"
-            stroke="rgba(148, 220, 255, 0.55)"
-            strokeWidth="1.1"
-            strokeDasharray="6 6"
-            animate={paused ? { strokeDashoffset: 0 } : { strokeDashoffset: [36, 0] }}
-            transition={{ duration: 3.1, repeat: Infinity, ease: 'linear' }}
-          />
-          {/* Sleek smart-glasses optical silhouette */}
-          <rect
-            x="56"
-            y="36"
-            width="52"
-            height="36"
-            rx="11"
-            fill="rgba(13, 21, 42, 0.72)"
-            stroke="rgba(232, 240, 255, 0.85)"
-            strokeWidth="1.6"
-          />
-          <rect
-            x="132"
-            y="36"
-            width="52"
-            height="36"
-            rx="11"
-            fill="rgba(13, 21, 42, 0.72)"
-            stroke="rgba(232, 240, 255, 0.85)"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M108 50 Q120 44 132 50"
-            stroke="rgba(232, 240, 255, 0.85)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          {/* Glasses surface contextual AI guidance while the neural signal is monitored */}
-          <motion.circle
-            cx="158"
-            cy="54"
-            r="10"
-            stroke="#9BD7FF"
-            strokeWidth="1.2"
-            strokeDasharray="4 3"
-            style={{ originX: '158px', originY: '54px' }}
-            animate={paused ? { rotate: 0 } : { rotate: 360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-          />
-          {/* Left lens neural pulse core */}
-          <motion.circle
-            cx="82"
-            cy="54"
-            r="5"
-            fill="#FFA3BC"
-            style={{ originX: '82px', originY: '54px' }}
-            animate={paused ? { scale: 1 } : { scale: [0.8, 1.35, 0.8], opacity: [0.55, 1, 0.55] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <g fill="#DDEBFF" fontFamily="monospace" fontSize="6.5" opacity="0.86">
-            <text x="143" y="49">CONTEXT</text>
-            <text x="143" y="64">ASSIST</text>
-          </g>
-          <path d="M145 53h24M145 68h17" stroke="#9BD7FF" strokeWidth="1" strokeLinecap="round" opacity="0.8" />
-        </svg>
+        <motion.div
+          aria-hidden="true"
+          animate={paused ? { x: '-20%', opacity: 0 } : { x: ['-130%', '240%'], opacity: [0, 0.75, 0] }}
+          transition={{ duration: 4.8, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' }}
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        />
       )}
 
-      {/* 4. XRM 2026: Augmenting Ideation — Dynamic MR Mind Mapping & Content Generation */}
       {paperId === 'xrm-2026' && (
-        <svg viewBox="0 0 240 112" className="relative z-10 h-full w-full" fill="none">
-          {/* Spatial mind map: one source idea branches into editable/generated media */}
-          {[
-            { x2: 52, y2: 30, label: 'MAP', color: '#FFA3BC', delay: 0 },
-            { x2: 186, y2: 28, label: 'TEXT', color: '#9BD7FF', delay: 0.35 },
-            { x2: 46, y2: 84, label: 'IDEA', color: '#FFE09E', delay: 0.7 },
-            { x2: 192, y2: 82, label: 'MEDIA', color: '#99E6C4', delay: 1.05 },
-          ].map((branch, idx) => (
-            <g key={idx}>
-              <motion.path
-                d={`M120 56 Q${(120 + branch.x2) / 2} 56 ${branch.x2} ${branch.y2}`}
-                stroke={branch.color}
-                strokeOpacity="0.65"
-                strokeWidth="1.3"
-                strokeDasharray="5 4"
-                animate={paused ? { strokeDashoffset: 0 } : { strokeDashoffset: [-27, 0] }}
-                transition={{ duration: 2.8, delay: branch.delay, repeat: Infinity, ease: 'linear' }}
-              />
-              {/* Floating generated spatial node */}
-              <motion.g
-                animate={paused ? { y: 0 } : { y: [-2.5, 2.5, -2.5] }}
-                transition={{ duration: 3.4, delay: branch.delay, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <rect
-                  x={branch.x2 - 14}
-                  y={branch.y2 - 9}
-                  width="28"
-                  height="18"
-                  rx="5"
-                  fill="rgba(13, 21, 42, 0.9)"
-                  stroke={branch.color}
-                  strokeWidth="1.2"
-                />
-                <text
-                  x={branch.x2}
-                  y={branch.y2 + 2.5}
-                  textAnchor="middle"
-                  fill="#EEF4FF"
-                  fontSize="5.5"
-                  fontFamily="monospace"
-                  fontWeight="700"
-                >
-                  {branch.label}
-                </text>
-              </motion.g>
-            </g>
-          ))}
-          {/* Central MR ideation core */}
-          <motion.circle
-            cx="120"
-            cy="56"
-            r="14"
-            fill="rgba(244, 114, 146, 0.22)"
-            stroke="#FFB5C8"
-            strokeWidth="1.4"
-            style={{ originX: '120px', originY: '56px' }}
-            animate={paused ? { scale: 1 } : { scale: [0.94, 1.08, 0.94] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <circle cx="120" cy="56" r="4.5" fill="#FFF0F5" />
-        </svg>
+        <motion.div
+          aria-hidden="true"
+          animate={paused ? { opacity: 0.35 } : { opacity: [0.2, 0.55, 0.2] }}
+          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_58%_44%,rgba(255,196,214,0.28),transparent_52%)]"
+        />
       )}
 
-      {/* 5. VR Summit 2026: hands-free CPR pacing and spatial AED guidance demo */}
       {paperId === 'vr-summit-2026' && (
-        <svg viewBox="0 0 240 112" className="relative z-10 h-full w-full" fill="none">
-          {/* Torso and hand-placement target communicate CPR guidance, not ECG monitoring */}
-          <path
-            d="M42 30 Q58 22 74 30 L84 43 L78 52 L72 46 L72 88 H44 V46 L38 52 L32 43 Z"
-            fill="rgba(255, 142, 168, 0.12)"
-            stroke="rgba(255, 190, 205, 0.74)"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-          <path d="M47 48h22M47 53h22" stroke="rgba(255,255,255,0.3)" strokeWidth="0.8" />
-          <motion.path
-            d="M58 51v19m-5-5 5 5 5-5"
-            stroke="#FF8EA8"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            animate={paused ? { y: 0 } : { y: [0, 3, 0] }}
-            transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <text x="58" y="98" textAnchor="middle" fill="#FFDDE5" fontSize="6" fontFamily="monospace">CPR PACE</text>
-          {/* Pacing pulse and directional AED navigation */}
-          <motion.circle
-            cx="132"
-            cy="56"
-            r="12"
-            stroke="rgba(122, 231, 188, 0.85)"
-            strokeWidth="1.4"
-            style={{ originX: '132px', originY: '56px' }}
-            animate={paused ? { scale: 1, opacity: 0.7 } : { scale: [0.85, 1.45], opacity: [0.9, 0] }}
-            transition={{ duration: 1.1, repeat: Infinity, ease: 'easeOut' }}
-          />
-          <circle
-            cx="132"
-            cy="56"
-            r="11"
-            fill="rgba(13, 21, 42, 0.82)"
-            stroke="#7AE7BC"
-            strokeWidth="1.3"
-          />
-          <text
-            x="132"
-            y="59"
-            textAnchor="middle"
-            fill="#E8FFF5"
-            fontSize="8.5"
-            fontFamily="monospace"
-            fontWeight="700"
-          >
-            PACE
-          </text>
-          {/* Directional spatial guidance chevron toward the AED marker */}
-          <motion.path
-            d="M158 50 L166 56 L158 62"
-            stroke="#9BD7FF"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            animate={paused ? { x: 0 } : { x: [-2, 4, -2], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <rect x="178" y="37" width="40" height="38" rx="8" fill="rgba(13, 21, 42, 0.86)" stroke="#9BD7FF" strokeWidth="1.1" />
-          <path d="M198 44v20m-7-7 7 7 7-7" stroke="#9BD7FF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="198" y="71" textAnchor="middle" fill="#E8F4FF" fontSize="6" fontFamily="monospace">AED</text>
-        </svg>
+        <motion.span
+          aria-hidden="true"
+          animate={
+            paused
+              ? { scale: 1, opacity: 0.35 }
+              : { scale: [0.75, 1.55], opacity: [0.65, 0] }
+          }
+          transition={{ duration: 1.15, repeat: Infinity, ease: 'easeOut' }}
+          className="pointer-events-none absolute top-[46%] right-[26%] z-10 h-9 w-9 rounded-full border border-[#7AE7BC]/80"
+        />
       )}
-    </div>
+
+      {/* Subtle anime film-frame corner viewfinder ticks */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-2 z-10 opacity-75">
+        <span className="absolute top-0 left-0 h-2.5 w-2.5 border-t border-l border-white/50" />
+        <span className="absolute top-0 right-0 h-2.5 w-2.5 border-t border-r border-white/50" />
+        <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-white/35" />
+        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-white/35" />
+      </div>
+    </>
+  );
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setExpanded(true)}
+        aria-label={`View full anime artwork for ${title ?? plate.caption}`}
+        className={`group/plate relative mt-3.5 block aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#D8CFC2]/90 bg-gradient-to-br ${plate.fallbackGradient} text-left shadow-md shadow-[#171C28]/12 ring-1 ring-inset ring-white/15 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C83E4D]/75 hover:shadow-lg hover:shadow-[#C83E4D]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E4D] dark:border-white/14 dark:shadow-black/45 dark:hover:border-[#F47292]/75 dark:hover:shadow-[#F47292]/20`}
+      >
+        {!imgError ? (
+          <img
+            src={plate.src}
+            alt={plate.alt}
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgError(true)}
+            className={`h-full w-full object-cover contrast-[1.03] saturate-[1.06] transition-transform duration-500 ease-out group-hover/plate:scale-[1.05] ${
+              paused ? '' : plate.motionClass
+            }`}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center px-4 text-center">
+            <span className="font-display text-xs font-semibold text-white/85">
+              {plate.caption}
+            </span>
+          </div>
+        )}
+
+        {renderKineticOverlay()}
+
+        {/* Clean measured bottom scrim ensuring WCAG AA contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-2 bg-gradient-to-t from-[#070B14]/92 via-[#070B14]/45 to-transparent px-3 pt-7 pb-2 text-[10.5px] font-medium text-white/92"
+        >
+          <span className="truncate">{plate.caption}</span>
+          <span className="inline-flex items-center gap-1 text-white/75 opacity-0 transition-opacity duration-150 group-hover/plate:opacity-100 shrink-0">
+            <Expand className="h-3 w-3" aria-hidden="true" />
+          </span>
+        </div>
+      </button>
+
+      {/* High-Resolution Anime Artwork Lightbox Modal */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {expanded && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={title ?? plate.caption}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                onClick={() => setExpanded(false)}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-[#060913]/84 p-4 sm:p-6 backdrop-blur-md no-print"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 10 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0B1020] shadow-2xl"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                    {!imgError ? (
+                      <img
+                        src={plate.src}
+                        alt={plate.alt}
+                        referrerPolicy="no-referrer"
+                        className={`h-full w-full object-cover ${paused ? '' : plate.motionClass}`}
+                      />
+                    ) : (
+                      <div className={`h-full w-full bg-gradient-to-br ${plate.fallbackGradient}`} />
+                    )}
+                    {renderKineticOverlay()}
+
+                    <button
+                      type="button"
+                      onClick={() => setExpanded(false)}
+                      aria-label="Close research artwork preview"
+                      className="absolute top-3.5 right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-[#070B14]/75 text-white backdrop-blur-md transition-colors hover:bg-[#C83E4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+
+                    <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#070B14]/95 via-[#070B14]/65 to-transparent p-5 pt-16 sm:p-6 text-white">
+                      <p className="font-mono text-xs font-medium text-[#FFB5C8]">
+                        {venue ? `${venue} · ${plate.caption}` : plate.caption}
+                      </p>
+                      {title && (
+                        <h3 className="mt-1 font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                          {title}
+                        </h3>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
+    </>
   );
 };

@@ -12,6 +12,7 @@ import {
   Menu,
   Mic,
   Moon,
+  Newspaper,
   Pause,
   Play,
   Sparkles,
@@ -81,9 +82,11 @@ import {
   RESEARCH_PUBLICATIONS,
   SKILL_GROUPS,
   WRITING_ITEMS,
+  XR_BOOTCAMP_PRESS_ARTICLES,
   type ProjectCategory,
   type ProjectItem,
   type RecognitionItem,
+  type RelatedMediaLink,
 } from './data/portfolioData';
 
 type RecognitionTab = 'all' | RecognitionItem['group'];
@@ -162,6 +165,7 @@ export default function App() {
   const [aiMounted, setAiMounted] = useState(false);
   const [aiLaunch, setAiLaunch] = useState<AiLaunchRequest | null>(null);
   const [contactDraft, setContactDraft] = useState<ContactDraft | null>(null);
+  const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
   const [language, setLanguage] = useState<LanguageCode>(() => getSavedLanguage());
 
   const effectiveMotionPaused = motionPaused || tabHidden;
@@ -927,7 +931,7 @@ export default function App() {
                           alt={project.imageAlt ?? project.title}
                           title={project.title}
                           className="h-full w-full"
-                          imgClassName={project.id === 'mixhai-xr' ? '' : `transition-transform duration-500 ease-out group-hover:scale-[1.04] ${projectArtMotionClass}`}
+                          imgClassName={`transition-transform duration-500 ease-out group-hover:scale-[1.04] ${projectArtMotionClass}`}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/94 via-[#070B14]/45 to-transparent" />
                         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
@@ -996,7 +1000,7 @@ export default function App() {
                           alt={project.imageAlt ?? project.title}
                           title={project.title}
                           className="aspect-[4/3] w-full"
-                          imgClassName={project.id === 'mixhai-xr' ? '' : `transition-transform duration-500 ease-out group-hover:scale-[1.05] ${projectArtMotionClass}`}
+                          imgClassName={`transition-transform duration-500 ease-out group-hover:scale-[1.05] ${projectArtMotionClass}`}
                         />
                         <div
                           aria-hidden="true"
@@ -1102,8 +1106,13 @@ export default function App() {
                         <OrgSymbol key={sym.alt} symbol={sym} />
                       ))}
                     </div>
-                    <div className="pl-0 sm:pl-[28px]">
-                      <ResearchPaperAnimation paperId={item.id} paused={effectiveMotionPaused} />
+                    <div className="max-w-[268px]">
+                      <ResearchPaperAnimation
+                        paperId={item.id}
+                        paused={effectiveMotionPaused}
+                        title={item.title}
+                        venue={item.venue}
+                      />
                     </div>
                   </div>
 
@@ -1114,6 +1123,93 @@ export default function App() {
                     <p className="mt-2 text-sm leading-relaxed text-[#4C566A] dark:text-[#B5C0D4]">
                       {item.summary}
                     </p>
+
+                    {item.relatedMedia && item.relatedMedia.length > 0 && (
+                      <div className="mt-3.5 border-t border-[#EFEAE1] pt-3 dark:border-[#1E2840]">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                          {item.relatedMedia.map((media: RelatedMediaLink) => {
+                            if (media.kind === 'video' && media.youtubeId) {
+                              const videoKey = `${item.id}:${media.youtubeId}`;
+                              const isOpen = playingVideoId === videoKey;
+                              return (
+                                <button
+                                  key={videoKey}
+                                  type="button"
+                                  onClick={() => setPlayingVideoId(isOpen ? null : videoKey)}
+                                  aria-expanded={isOpen}
+                                  className="inline-flex items-center gap-1.5 font-semibold text-[#C83E4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E4D] dark:text-[#FFA3BC]"
+                                >
+                                  <DomainSymbol kind="youtube" className="h-3.5 w-3.5 shrink-0" />
+                                  <span>{media.label}</span>
+                                  <Play className="h-3 w-3 shrink-0 fill-current" aria-hidden="true" />
+                                </button>
+                              );
+                            }
+                            return (
+                              <a
+                                key={media.href}
+                                href={media.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 font-medium text-[#171C28] hover:text-[#C83E4D] transition-colors dark:text-[#E2E8F5] dark:hover:text-[#FFA3BC]"
+                              >
+                                {media.kind === 'video' ? (
+                                  <DomainSymbol kind="youtube" className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" />
+                                ) : media.kind === 'news' ? (
+                                  <Newspaper className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" aria-hidden="true" />
+                                ) : (
+                                  <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" aria-hidden="true" />
+                                )}
+                                <span>{media.label}</span>
+                                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-75" aria-hidden="true" />
+                              </a>
+                            );
+                          })}
+                        </div>
+                        {item.relatedMedia
+                          .filter(
+                            (m: RelatedMediaLink) =>
+                              m.kind === 'video' &&
+                              m.youtubeId &&
+                              playingVideoId === `${item.id}:${m.youtubeId}`
+                          )
+                          .map((activeVideo: RelatedMediaLink) => (
+                            <div
+                              key={`${item.id}:${activeVideo.youtubeId}:player`}
+                              className="mt-3 overflow-hidden rounded-xl border border-[#E2DACD] bg-[#0B1124] dark:border-white/12"
+                            >
+                              <div className="aspect-[16/9] w-full">
+                                <iframe
+                                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
+                                  title={activeVideo.label}
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowFullScreen
+                                  className="h-full w-full border-0"
+                                />
+                              </div>
+                              <div className="flex items-center justify-between gap-2 bg-[#FCFBF8] px-3 py-2 text-xs dark:bg-[#111829]">
+                                <a
+                                  href={activeVideo.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 font-semibold text-[#C83E4D] hover:underline dark:text-[#FFA3BC]"
+                                >
+                                  <span>Watch on YouTube</span>
+                                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                                </a>
+                                <button
+                                  type="button"
+                                  onClick={() => setPlayingVideoId(null)}
+                                  className="inline-flex items-center gap-1 font-medium text-[#525C6E] hover:text-[#171C28] dark:text-[#9CA8BE] dark:hover:text-[#F3F6FC]"
+                                >
+                                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <span>Close</span>
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 lg:col-span-3 lg:flex-col lg:items-end lg:text-right">
@@ -1247,6 +1343,93 @@ export default function App() {
                         <p className="mt-3 font-mono text-xs text-[#5A6476] dark:text-[#94A1B8]">
                           {exp.platform}
                         </p>
+                      )}
+
+                      {exp.relatedMedia && exp.relatedMedia.length > 0 && (
+                        <div className="mt-3.5 border-t border-[#EFEAE1] pt-3 dark:border-[#1E2840]">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                            {exp.relatedMedia.map((media: RelatedMediaLink) => {
+                              if (media.kind === 'video' && media.youtubeId) {
+                                const videoKey = `${exp.id}:${media.youtubeId}`;
+                                const isOpen = playingVideoId === videoKey;
+                                return (
+                                  <button
+                                    key={videoKey}
+                                    type="button"
+                                    onClick={() => setPlayingVideoId(isOpen ? null : videoKey)}
+                                    aria-expanded={isOpen}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-[#C83E4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E4D] dark:text-[#FFA3BC]"
+                                  >
+                                    <DomainSymbol kind="youtube" className="h-3.5 w-3.5 shrink-0" />
+                                    <span>{media.label}</span>
+                                    <Play className="h-3 w-3 shrink-0 fill-current" aria-hidden="true" />
+                                  </button>
+                                );
+                              }
+                              return (
+                                <a
+                                  key={media.href}
+                                  href={media.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 font-medium text-[#171C28] hover:text-[#C83E4D] transition-colors dark:text-[#E2E8F5] dark:hover:text-[#FFA3BC]"
+                                >
+                                  {media.kind === 'video' ? (
+                                    <DomainSymbol kind="youtube" className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" />
+                                  ) : media.kind === 'news' ? (
+                                    <Newspaper className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" aria-hidden="true" />
+                                  ) : (
+                                    <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" aria-hidden="true" />
+                                  )}
+                                  <span>{media.label}</span>
+                                  <ArrowUpRight className="h-3 w-3 shrink-0 opacity-75" aria-hidden="true" />
+                                </a>
+                              );
+                            })}
+                          </div>
+                          {exp.relatedMedia
+                            .filter(
+                              (m: RelatedMediaLink) =>
+                                m.kind === 'video' &&
+                                m.youtubeId &&
+                                playingVideoId === `${exp.id}:${m.youtubeId}`
+                            )
+                            .map((activeVideo: RelatedMediaLink) => (
+                              <div
+                                key={`${exp.id}:${activeVideo.youtubeId}:player`}
+                                className="mt-3 overflow-hidden rounded-xl border border-[#E2DACD] bg-[#0B1124] dark:border-white/12"
+                              >
+                                <div className="aspect-[16/9] w-full">
+                                  <iframe
+                                    src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
+                                    title={activeVideo.label}
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowFullScreen
+                                    className="h-full w-full border-0"
+                                  />
+                                </div>
+                                <div className="flex items-center justify-between gap-2 bg-[#FCFBF8] px-3 py-2 text-xs dark:bg-[#111829]">
+                                  <a
+                                    href={activeVideo.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 font-semibold text-[#C83E4D] hover:underline dark:text-[#FFA3BC]"
+                                  >
+                                    <span>Watch on YouTube</span>
+                                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                                  </a>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPlayingVideoId(null)}
+                                    className="inline-flex items-center gap-1 font-medium text-[#525C6E] hover:text-[#171C28] dark:text-[#9CA8BE] dark:hover:text-[#F3F6FC]"
+                                  >
+                                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span>Close</span>
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                        </div>
                       )}
                     </div>
                   </li>
@@ -1602,6 +1785,93 @@ export default function App() {
                           {item.description}
                         </p>
                       )}
+
+                      {item.relatedMedia && item.relatedMedia.length > 0 && (
+                        <div className="mt-3.5 border-t border-[#EFEAE1] pt-3 dark:border-[#1E2840]">
+                          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs">
+                            {item.relatedMedia.map((media: RelatedMediaLink) => {
+                              if (media.kind === 'video' && media.youtubeId) {
+                                const videoKey = `${item.id}:${media.youtubeId}`;
+                                const isOpen = playingVideoId === videoKey;
+                                return (
+                                  <button
+                                    key={videoKey}
+                                    type="button"
+                                    onClick={() => setPlayingVideoId(isOpen ? null : videoKey)}
+                                    aria-expanded={isOpen}
+                                    className="inline-flex items-center gap-1.5 font-semibold text-[#C83E4D] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C83E4D] dark:text-[#FFA3BC]"
+                                  >
+                                    <DomainSymbol kind="youtube" className="h-3.5 w-3.5 shrink-0" />
+                                    <span>{media.label}</span>
+                                    <Play className="h-3 w-3 shrink-0 fill-current" aria-hidden="true" />
+                                  </button>
+                                );
+                              }
+                              return (
+                                <a
+                                  key={media.href}
+                                  href={media.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 font-medium text-[#171C28] hover:text-[#C83E4D] transition-colors dark:text-[#E2E8F5] dark:hover:text-[#FFA3BC]"
+                                >
+                                  {media.kind === 'video' ? (
+                                    <DomainSymbol kind="youtube" className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" />
+                                  ) : media.kind === 'news' ? (
+                                    <Newspaper className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" aria-hidden="true" />
+                                  ) : (
+                                    <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#C83E4D] dark:text-[#F47292]" aria-hidden="true" />
+                                  )}
+                                  <span>{media.label}</span>
+                                  <ArrowUpRight className="h-3 w-3 shrink-0 opacity-75" aria-hidden="true" />
+                                </a>
+                              );
+                            })}
+                          </div>
+                          {item.relatedMedia
+                            .filter(
+                              (m: RelatedMediaLink) =>
+                                m.kind === 'video' &&
+                                m.youtubeId &&
+                                playingVideoId === `${item.id}:${m.youtubeId}`
+                            )
+                            .map((activeVideo: RelatedMediaLink) => (
+                              <div
+                                key={`${item.id}:${activeVideo.youtubeId}:player`}
+                                className="mt-3 overflow-hidden rounded-xl border border-[#E2DACD] bg-[#0B1124] dark:border-white/12"
+                              >
+                                <div className="aspect-[16/9] w-full">
+                                  <iframe
+                                    src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
+                                    title={activeVideo.label}
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowFullScreen
+                                    className="h-full w-full border-0"
+                                  />
+                                </div>
+                                <div className="flex items-center justify-between gap-2 bg-[#FCFBF8] px-3 py-2 text-xs dark:bg-[#111829]">
+                                  <a
+                                    href={activeVideo.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 font-semibold text-[#C83E4D] hover:underline dark:text-[#FFA3BC]"
+                                  >
+                                    <span>Watch on YouTube</span>
+                                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                                  </a>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPlayingVideoId(null)}
+                                    className="inline-flex items-center gap-1 font-medium text-[#525C6E] hover:text-[#171C28] dark:text-[#9CA8BE] dark:hover:text-[#F3F6FC]"
+                                  >
+                                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span>Close</span>
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                        </div>
+                      )}
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFEAE1] pt-3 text-xs text-[#697386] dark:border-[#1E2840] dark:text-[#8E9BB2]">
@@ -1705,8 +1975,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right 7 Columns: Find Me & Direct Contact */}
-            <div className="lg:col-span-7">
+            {/* Right 7 Columns: Find Me & XR Bootcamp Press Coverage */}
+            <div className="space-y-8 lg:col-span-7">
               <div className="rounded-2xl border border-[#E6DFD5]/78 bg-[#FFFFFF]/78 p-6 backdrop-blur-md sm:p-8 dark:border-white/12 dark:bg-[#0B1020]/74">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
@@ -1755,6 +2025,70 @@ export default function App() {
                           <span className="truncate font-mono text-xs text-[#525C6E] dark:text-[#9CA8BE]">
                             {profile.detail}
                           </span>
+                        </div>
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-[#525C6E] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C83E4D] dark:text-[#9CA8BE] dark:group-hover:text-[#FFA3BC]"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Verified Press & Industry News Coverage for XR Bootcamp */}
+              <div className="rounded-2xl border border-[#E6DFD5]/78 bg-[#FFFFFF]/78 p-6 backdrop-blur-md sm:p-8 dark:border-white/12 dark:bg-[#0B1020]/74">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C83E4D] dark:text-[#F47292]">
+                      <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Global XR Academy &amp; Press</span>
+                    </p>
+                    <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#171C28] dark:text-[#F3F6FC]">
+                      XR Bootcamp in the News
+                    </h3>
+                    <p className="mt-1 text-sm text-[#525C6E] dark:text-[#9CA8BE]">
+                      Press releases and industry coverage covering XR Bootcamp scholarships, Pearson VR partnerships, Meta Presence Platform programs, and global XR &amp; AI hackathons.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <OrgSymbol
+                      symbol={{ src: '/src/assets/symbols/xr_bootcamp.png', alt: 'XR Bootcamp official symbol' }}
+                      size="sm"
+                    />
+                    <OrgSymbol
+                      symbol={{ alt: 'Unity official symbol', iconKey: 'unity' }}
+                      size="sm"
+                    />
+                    <OrgSymbol
+                      symbol={{ src: '/src/assets/symbols/meta.svg', alt: 'Meta official symbol' }}
+                      size="sm"
+                    />
+                  </div>
+                </div>
+
+                <ul className="mt-6 divide-y divide-[#EFEAE1] border-t border-[#EFEAE1] dark:divide-[#1E2840] dark:border-[#1E2840]">
+                  {XR_BOOTCAMP_PRESS_ARTICLES.map((article) => (
+                    <li key={article.id}>
+                      <a
+                        href={article.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group -mx-2 flex items-center justify-between gap-4 rounded-lg px-2 py-3.5 transition-colors hover:bg-[#F7F3EC]/80 dark:hover:bg-[#172036]/70"
+                      >
+                        <div className="min-w-0">
+                          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#525C6E] dark:text-[#9CA8BE]">
+                            <span className="font-semibold text-[#171C28] dark:text-[#E2E8F5]">
+                              {article.outlet}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>{article.milestone}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="tabular-nums">{article.date}</span>
+                          </p>
+                          <p className="mt-0.5 font-display text-[15px] font-semibold leading-snug text-[#171C28] group-hover:text-[#C83E4D] transition-colors dark:text-[#F3F6FC] dark:group-hover:text-[#FFA3BC]">
+                            {article.title}
+                          </p>
                         </div>
                         <ArrowUpRight
                           className="h-4 w-4 shrink-0 text-[#525C6E] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C83E4D] dark:text-[#9CA8BE] dark:group-hover:text-[#FFA3BC]"

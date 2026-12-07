@@ -1256,7 +1256,7 @@ const EXPERIENCES_TRANSLATIONS: Record<NonEnglishLang, Record<string, Experience
       role: 'Desarrollador de Software XR',
       location: 'India',
       summary:
-        'Construí un prototipo industrial de guía de mantenimiento AR manos libres bajo mentoría del NIFT como parte de la iniciativa XR open-source apoyada por Meta; reconocido en el informe de FICCI XROS.',
+        'Construí un prototipo industrial de guía de mantenimiento AR manos libres bajo mentoría del NIFT en la beca XR open-source de FICCI apoyada por Meta, con la Oficina del Principal Scientific Adviser (PSA) del Gobierno de la India (Prof. Ajay Kumar Sood) como socio de conocimiento y NeGD (MeitY) como socio técnico.',
     },
   },
   de: {
@@ -1286,7 +1286,7 @@ const EXPERIENCES_TRANSLATIONS: Record<NonEnglishLang, Record<string, Experience
       role: 'XR-Softwareentwickler',
       location: 'Indien',
       summary:
-        'Entwickelte unter NIFT-Mentoring einen freihändigen industriellen AR-Wartungsprototyp im Rahmen der Meta-geförderten Open-Source-XR-Initiative; im FICCI-XROS-Abschlussbericht gewürdigt.',
+        'Entwickelte unter NIFT-Mentoring einen freihändigen industriellen AR-Wartungsprototyp im Rahmen des Meta-geförderten FICCI-XROS-Programms mit dem Office of the Principal Scientific Adviser (PSA) der indischen Regierung (Prof. Ajay Kumar Sood) als Wissenspartner und NeGD (MeitY) als technischem Partner.',
     },
   },
   ja: {
@@ -1316,7 +1316,7 @@ const EXPERIENCES_TRANSLATIONS: Record<NonEnglishLang, Record<string, Experience
       role: 'XRソフトウェア開発者',
       location: 'インド',
       summary:
-        'Meta支援のオープンソースXRフェローシップにてNIFTの指導のもと産業用ハンズフリーAR保守ガイドを開発。FICCI XROS成果報告書に掲載。',
+        'Meta支援・FICCI主催のXROSフェローシップにてNIFTの指導のもと産業用ハンズフリーAR保守ガイドを開発。インド政府主席科学顧問室（Office of the PSA、Ajay Kumar Sood教授）がナレッジパートナー、NeGD（MeitY）が技術パートナーとして参画。',
     },
   },
   pt: {
@@ -1346,7 +1346,7 @@ const EXPERIENCES_TRANSLATIONS: Record<NonEnglishLang, Record<string, Experience
       role: 'Desenvolvedor de Software XR',
       location: 'Índia',
       summary:
-        'Construí um protótipo industrial de guia de manutenção em RA sem as mãos sob mentoria do NIFT na iniciativa XR open-source apoiada pela Meta; reconhecido no relatório FICCI XROS.',
+        'Construí um protótipo industrial de guia de manutenção em RA sem as mãos sob mentoria do NIFT na bolsa FICCI XROS apoiada pela Meta, com o Office of the Principal Scientific Adviser (PSA) do Governo da Índia (Prof. Ajay Kumar Sood) como parceiro de conhecimento e NeGD (MeitY) como parceiro técnico.',
     },
   },
   fr: {
@@ -1376,7 +1376,7 @@ const EXPERIENCES_TRANSLATIONS: Record<NonEnglishLang, Record<string, Experience
       role: 'Développeur Logiciel XR',
       location: 'Inde',
       summary:
-        'Création d’un prototype industriel de guide de maintenance RA mains libres sous le mentorat de NIFT dans le cadre de la bourse XR open-source soutenue par Meta ; cité dans le rapport FICCI XROS.',
+        'Création d’un prototype industriel de guide de maintenance RA mains libres sous le mentorat de NIFT dans le cadre de la bourse FICCI XROS soutenue par Meta, avec le Bureau du Principal Scientific Adviser (PSA) du Gouvernement de l’Inde (Prof. Ajay Kumar Sood) comme partenaire de connaissances et NeGD (MeitY) comme partenaire technique.',
     },
   },
 };
@@ -1443,9 +1443,10 @@ const RECOGNITIONS_TRANSLATIONS: Record<
 > = {
   es: {
     'rec-xros': {
-      metaLeft: 'Meta XROS · India',
+      metaLeft: 'Meta XROS · FICCI · PSA India',
       title: 'Top 100 Desarrollador Meta',
-      description: 'Seleccionado entre los 100 mejores becarios a nivel nacional en el programa XR open-source apoyado por Meta.',
+      description:
+        'Seleccionado entre los 100 mejores becarios a nivel nacional en la beca XR open-source de FICCI apoyada por Meta, con la Oficina del Principal Scientific Adviser (PSA) del Gobierno de la India como socio de conocimiento.',
       outcome: '100 de 2,800+ postulantes',
     },
     'rec-xrbootcamp': {
@@ -1461,12 +1462,12 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       outcome: 'Beca Otorgada',
     },
     'rec-imt': {
-      metaLeft: 'IMT Lucca · Italia',
-      title: 'Escuela de Verano de Diseño de Juegos — IMT Lucca',
+      metaLeft: 'IMT Lucca · HTW Berlin (DE:HIVE) · Italia y Alemania',
+      title: 'Escuela de Verano de Diseño de Juegos — IMT Lucca y HTW Berlin (DE:HIVE)',
       description:
-        'Financiada por DAAD (Deutscher Akademischer Austauschdienst — Servicio Alemán de Intercambio Académico). Talleres prácticos de diseño de juegos, teoría de juegos, game jams y economía circular.',
+        'Coorganizada por IMT School for Advanced Studies Lucca (Game Science Research Center) y HTW Berlin (DE:HIVE, Alemania), financiada por DAAD (Servicio Alemán de Intercambio Académico). Talleres prácticos de diseño de juegos, teoría de juegos, game jams y economía circular.',
       outcome: 'Financiado por DAAD (Servicio Alemán de Intercambio)',
-      tags: ['Financiado DAAD', 'Diseño de Juegos', 'Teoría de Juegos', 'Economía Circular'],
+      tags: ['Financiado DAAD', 'HTW Berlin · DE:HIVE', 'Diseño de Juegos', 'Teoría de Juegos', 'Economía Circular'],
     },
     'rec-isaga': {
       metaLeft: 'ISAGA · Polonia',
@@ -1581,9 +1582,10 @@ const RECOGNITIONS_TRANSLATIONS: Record<
   },
   de: {
     'rec-xros': {
-      metaLeft: 'Meta XROS · Indien',
+      metaLeft: 'Meta XROS · FICCI · PSA Indien',
       title: 'Top 100 Meta-Entwickler',
-      description: 'Unter den Top-100-Stipendiaten landesweit für das Meta-geförderte Open-Source-XR-Programm ausgewählt.',
+      description:
+        'Unter den Top-100-Stipendiaten landesweit für das Meta-geförderte FICCI-XROS-Programm mit dem Office of the Principal Scientific Adviser (PSA) der indischen Regierung als Wissenspartner ausgewählt.',
       outcome: '100 von 2.800+ Bewerbern',
     },
     'rec-xrbootcamp': {
@@ -1599,12 +1601,12 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       outcome: 'Stipendium verliehen',
     },
     'rec-imt': {
-      metaLeft: 'IMT Lucca · Italien',
-      title: 'Game Design Summer School — IMT Lucca',
+      metaLeft: 'IMT Lucca · HTW Berlin (DE:HIVE) · Italien & Deutschland',
+      title: 'Game Design Summer School — IMT Lucca & HTW Berlin (DE:HIVE)',
       description:
-        'Gefördert durch den DAAD (Deutscher Akademischer Austauschdienst). Projektbasierte Workshops zu Game Design, Spieltheorie, Game Jams und Kreislaufwirtschaft.',
+        'Gemeinsam organisiert von der IMT School for Advanced Studies Lucca (Game Science Research Center) und der HTW Berlin (DE:HIVE — Institut für Gamedesign, Deutschland), gefördert durch den DAAD. Projektbasierte Workshops zu Game Design, Spieltheorie, Game Jams und Kreislaufwirtschaft.',
       outcome: 'Gefördert durch den DAAD',
-      tags: ['DAAD-gefördert', 'Game Design', 'Spieltheorie', 'Kreislaufwirtschaft'],
+      tags: ['DAAD-gefördert', 'HTW Berlin · DE:HIVE', 'Game Design', 'Spieltheorie', 'Kreislaufwirtschaft'],
     },
     'rec-isaga': {
       metaLeft: 'ISAGA · Polen',
@@ -1719,9 +1721,10 @@ const RECOGNITIONS_TRANSLATIONS: Record<
   },
   ja: {
     'rec-xros': {
-      metaLeft: 'Meta XROS · インド',
+      metaLeft: 'Meta XROS · FICCI · インド政府PSA',
       title: 'Top 100 Meta デベロッパー',
-      description: 'Meta支援のオープンソースXRフェローシップにおいて、全国トップ100のフェローに選出。',
+      description:
+        'インド政府主席科学顧問室（PSA）がナレッジパートナーを務めるMeta支援・FICCI XROSフェローシップにおいて全国トップ100に選出。',
       outcome: '2,800名超から100名選出',
     },
     'rec-xrbootcamp': {
@@ -1737,12 +1740,12 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       outcome: '奨学金採択',
     },
     'rec-imt': {
-      metaLeft: 'IMTルッカ · イタリア',
-      title: 'ゲームデザイン・サマースクール — IMTルッカ',
+      metaLeft: 'IMTルッカ · HTWベルリン（DE:HIVE）· イタリア・ドイツ',
+      title: 'ゲームデザイン・サマースクール — IMTルッカ & HTWベルリン（DE:HIVE）',
       description:
-        'DAAD（ドイツ学術交流会 / Deutscher Akademischer Austauschdienst）助成。ゲームデザイン、ゲーム理論、ゲームジャム、循環型経済プロトタイピングの集中ワークショップ。',
+        'IMTルッカ高等研究院（Game Science Research Center）およびドイツ・HTWベルリン（DE:HIVE ゲームデザイン研究所）の共同開催、DAAD（ドイツ学術交流会）助成。ゲームデザイン、ゲーム理論、ゲームジャム、循環型経済プロトタイピングの集中ワークショップ。',
       outcome: 'DAAD（ドイツ学術交流会）助成',
-      tags: ['DAAD助成', 'ゲームデザイン', 'ゲーム理論', '循環型経済'],
+      tags: ['DAAD助成', 'HTW Berlin · DE:HIVE', 'ゲームデザイン', 'ゲーム理論', '循環型経済'],
     },
     'rec-isaga': {
       metaLeft: 'ISAGA · ポーランド',
@@ -1857,9 +1860,10 @@ const RECOGNITIONS_TRANSLATIONS: Record<
   },
   pt: {
     'rec-xros': {
-      metaLeft: 'Meta XROS · Índia',
+      metaLeft: 'Meta XROS · FICCI · PSA Índia',
       title: 'Top 100 Desenvolvedor Meta',
-      description: 'Selecionado entre os 100 melhores bolsistas do país para o programa XR open-source apoiado pela Meta.',
+      description:
+        'Selecionado entre os 100 melhores bolsistas do país no programa FICCI XROS apoiado pela Meta, com o Office of the Principal Scientific Adviser (PSA) do Governo da Índia como parceiro de conhecimento.',
       outcome: '100 de 2.800+ candidatos',
     },
     'rec-xrbootcamp': {
@@ -1875,12 +1879,12 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       outcome: 'Bolsa Concedida',
     },
     'rec-imt': {
-      metaLeft: 'IMT Lucca · Itália',
-      title: 'Escola de Verão em Design de Jogos — IMT Lucca',
+      metaLeft: 'IMT Lucca · HTW Berlin (DE:HIVE) · Itália e Alemanha',
+      title: 'Escola de Verão em Design de Jogos — IMT Lucca & HTW Berlin (DE:HIVE)',
       description:
-        'Financiada pelo DAAD (Deutscher Akademischer Austauschdienst — Serviço Alemão de Intercâmbio Acadêmico). Oficinas práticas unindo design de jogos, teoria dos jogos, game jams e economia circular.',
+        'Coorganizada pela IMT School for Advanced Studies Lucca (Game Science Research Center) e pela HTW Berlin (DE:HIVE, Alemanha), financiada pelo DAAD (Serviço Alemão de Intercâmbio Acadêmico). Oficinas práticas unindo design de jogos, teoria dos jogos, game jams e economia circular.',
       outcome: 'Financiado pelo DAAD (Intercâmbio Alemão)',
-      tags: ['Financiado DAAD', 'Design de Jogos', 'Teoria dos Jogos', 'Economia Circular'],
+      tags: ['Financiado DAAD', 'HTW Berlin · DE:HIVE', 'Design de Jogos', 'Teoria dos Jogos', 'Economia Circular'],
     },
     'rec-isaga': {
       metaLeft: 'ISAGA · Polônia',
@@ -1995,9 +1999,10 @@ const RECOGNITIONS_TRANSLATIONS: Record<
   },
   fr: {
     'rec-xros': {
-      metaLeft: 'Meta XROS · Inde',
+      metaLeft: 'Meta XROS · FICCI · PSA Inde',
       title: 'Top 100 Développeur Meta',
-      description: 'Sélectionné parmi les 100 meilleurs lauréats nationaux du programme XR open-source soutenu par Meta.',
+      description:
+        'Sélectionné parmi les 100 meilleurs lauréats nationaux de la bourse FICCI XROS soutenue par Meta, avec le Bureau du Principal Scientific Adviser (PSA) du Gouvernement de l’Inde comme partenaire de connaissances.',
       outcome: '100 sur 2 800+ candidats',
     },
     'rec-xrbootcamp': {
@@ -2013,12 +2018,12 @@ const RECOGNITIONS_TRANSLATIONS: Record<
       outcome: 'Bourse Attribuée',
     },
     'rec-imt': {
-      metaLeft: 'IMT Lucca · Italie',
-      title: 'École d’Été Game Design — IMT Lucca',
+      metaLeft: 'IMT Lucca · HTW Berlin (DE:HIVE) · Italie & Allemagne',
+      title: 'École d’Été Game Design — IMT Lucca & HTW Berlin (DE:HIVE)',
       description:
-        'Financée par le DAAD (Deutscher Akademischer Austauschdienst — Office allemand d’échanges universitaires). Ateliers combinant game design, théorie des jeux, game jams et économie circulaire.',
+        'Coorganisée par l’IMT School for Advanced Studies Lucca (Game Science Research Center) et la HTW Berlin (DE:HIVE, Allemagne), financée par le DAAD (Office allemand d’échanges universitaires). Ateliers combinant game design, théorie des jeux, game jams et économie circulaire.',
       outcome: 'Financé par le DAAD (Échanges Allemands)',
-      tags: ['Financé DAAD', 'Game Design', 'Théorie des Jeux', 'Économie Circulaire'],
+      tags: ['Financé DAAD', 'HTW Berlin · DE:HIVE', 'Game Design', 'Théorie des Jeux', 'Économie Circulaire'],
     },
     'rec-isaga': {
       metaLeft: 'ISAGA · Pologne',
@@ -2163,26 +2168,46 @@ export function getLocalizedRecognition(
 
 const WRITING_BY_LANG: Record<NonEnglishLang, { label: string; title: string }[]> = {
   es: [
+    { label: 'Ingeniería XR · Medium', title: 'Matemáticas y Física para la Ingeniería XR' },
+    { label: 'XR Bootcamp · EE. UU.', title: 'Mi camino en XR Bootcamp: de la curiosidad a la creación en VR y XR' },
+    { label: 'Meta XROS · India', title: 'Mi camino en XR: construyendo la guía inteligente de mantenimiento de máquinas de coser' },
+    { label: 'Prensa Oficial · Meta Newsroom', title: 'Beca Meta & FICCI XROS: Impulsando la contribución de India en tecnologías XR' },
     { label: 'Portafolio', title: 'Portafolio XR: Ashish Kumar' },
     { label: 'Escuela de Verano', title: 'Escuela de Verano de Diseño de Juegos en IMT Lucca' },
     { label: 'Escuela de Invierno', title: 'La Escuela de Invierno de Computación totalmente financiada de NYU' },
   ],
   de: [
+    { label: 'XR-Engineering · Medium', title: 'Mathematik und Physik für XR-Engineering' },
+    { label: 'XR Bootcamp · USA', title: 'Mein XR-Bootcamp-Weg: Von der Neugier zur Entwicklung in VR & XR' },
+    { label: 'Meta XROS · Indien', title: 'Mein Weg in XR: Entwicklung des Smart Sewing Machine Maintenance Guide' },
+    { label: 'Offizielle Presse · Meta Newsroom', title: 'Meta & FICCI XROS Fellowship: Indiens Beitrag zu Extended-Reality-Technologien' },
     { label: 'Portfolio', title: 'XR-Portfolio: Ashish Kumar' },
     { label: 'Sommerschule', title: 'Game Design Summer School an der IMT Lucca' },
     { label: 'Winterschule', title: 'Die vollfinanzierte NYU Winter School in Computing' },
   ],
   ja: [
+    { label: 'XR工学 · Medium', title: 'XRエンジニアリングのための数学と物理学' },
+    { label: 'XR Bootcamp · 米国', title: 'XR Bootcamp体験記：好奇心からVR・XR制作へ' },
+    { label: 'Meta XROS · インド', title: 'XRへの歩み：スマートミシン保守ガイドの開発' },
+    { label: '公式発表 · Meta Newsroom', title: 'Meta・FICCI XROSフェローシップ：インドのXR技術発展を加速' },
     { label: 'ポートフォリオ', title: 'XR ポートフォリオ：Ashish Kumar' },
     { label: 'サマースクール', title: 'IMTルッカ ゲームデザイン・サマースクール体験記' },
     { label: 'ウィンタースクール', title: '全額支援 NYU コンピューティング・ウィンタースクール体験記' },
   ],
   pt: [
+    { label: 'Engenharia XR · Medium', title: 'Matemática e Física para Engenharia XR' },
+    { label: 'XR Bootcamp · EUA', title: 'Minha jornada no XR Bootcamp: da curiosidade à criação em VR e XR' },
+    { label: 'Meta XROS · Índia', title: 'Minha jornada em XR: construindo o Guia Inteligente de Manutenção de Máquinas de Costura' },
+    { label: 'Imprensa Oficial · Meta Newsroom', title: 'Bolsa Meta & FICCI XROS: Acelerando a contribuição da Índia em tecnologias XR' },
     { label: 'Portfólio', title: 'Portfólio XR: Ashish Kumar' },
     { label: 'Escola de Verão', title: 'Escola de Verão em Design de Jogos na IMT Lucca' },
     { label: 'Escola de Inverno', title: 'A Escola de Inverno de Computação totalmente financiada da NYU' },
   ],
   fr: [
+    { label: 'Ingénierie XR · Medium', title: 'Mathématiques et Physique pour l’Ingénierie XR' },
+    { label: 'XR Bootcamp · États-Unis', title: 'Mon parcours XR Bootcamp : de la curiosité à la création en VR et XR' },
+    { label: 'Meta XROS · Inde', title: 'Mon parcours XR : concevoir le guide intelligent de maintenance de machine à coudre' },
+    { label: 'Presse Officielle · Meta Newsroom', title: 'Bourse Meta & FICCI XROS : Accélérer la contribution de l’Inde aux technologies XR' },
     { label: 'Portfolio', title: 'Portfolio XR : Ashish Kumar' },
     { label: 'École d’Été', title: 'École d’Été Game Design à l’IMT Lucca' },
     { label: 'École d’Hiver', title: 'L’École d’Hiver en Informatique entièrement financée de NYU' },

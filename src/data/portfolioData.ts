@@ -42,6 +42,14 @@ export interface ResearchItem {
   href: string;
   linkLabel: string;
   kind: 'paper' | 'demo';
+  relatedMedia?: RelatedMediaLink[];
+}
+
+export interface RelatedMediaLink {
+  kind: 'article' | 'news' | 'video';
+  label: string;
+  href: string;
+  youtubeId?: string;
 }
 
 export interface ExperienceItem {
@@ -55,6 +63,7 @@ export interface ExperienceItem {
   platform?: string;
   summary: string;
   href: string;
+  relatedMedia?: RelatedMediaLink[];
 }
 
 export interface SkillGroup {
@@ -76,6 +85,7 @@ export interface RecognitionItem {
   outcome: string;
   tags?: string[];
   href?: string;
+  relatedMedia?: RelatedMediaLink[];
 }
 
 export interface WritingItem {
@@ -85,6 +95,25 @@ export interface WritingItem {
   country?: CountryCode;
   symbol?: SymbolSpec;
   icon?: DomainSymbolKey;
+}
+
+export interface VideoItem {
+  id: string;
+  youtubeId: string;
+  label: string;
+  title: string;
+  description: string;
+  href: string;
+  symbol?: SymbolSpec;
+}
+
+export interface PressArticleItem {
+  id: string;
+  outlet: string;
+  date: string;
+  milestone: string;
+  title: string;
+  href: string;
 }
 
 export interface ProfileLink {
@@ -184,6 +213,9 @@ export const PROJECTS: ProjectItem[] = [
     symbols: [{ alt: 'Human Robot Interaction symbol', iconKey: 'robotics' }],
     venue: 'Interactive research prototype · 2026',
     year: '2026',
+    image: '/src/assets/images/project_mixhai_xr_hri_1796557275858.jpg',
+    imageAlt:
+      'Sunlit anime human-robot interaction laboratory overlooking cumulus clouds and cherry blossoms where a white collaborative robotic arm performs a precision handover with a researcher wearing mixed-reality smart glasses',
     summary:
       'An interactive XR workbench for exploring collaborative-robot handover, force-guidance, proximity-safety, and gaze-intent scenarios across AR, mixed-reality, and VR modes. It brings simulated sensor and vision feedback, a reinforcement-learning agent, experiment logging, and telemetry into one research interface.',
     contribution:
@@ -266,11 +298,16 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Industrial hands-free AR repair walkthrough',
     category: 'xr',
     categoryLabel: 'HoloLens 2 · Industrial AR',
-    venue: 'Meta XROS Fellowship · NIFT-Delhi',
+    venue: 'Meta XROS Fellowship · FICCI & Office of the PSA, Govt. of India · NIFT-Delhi',
     country: 'IN',
     symbols: [
       { src: '/src/assets/symbols/meta.svg', alt: 'Meta official symbol' },
       { src: '/src/assets/symbols/ficci.png', alt: 'FICCI symbol' },
+      {
+        src: '/src/assets/symbols/psa_india.svg',
+        alt: 'Office of the Principal Scientific Adviser to the Government of India (Knowledge Partner)',
+        wide: true,
+      },
     ],
     year: '2023',
     image: '/src/assets/images/project_hololens_atelier_1795327865144.jpg',
@@ -278,12 +315,24 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'A hands-free mixed-reality guide for learning to maintain an industrial seam-sealing machine, projecting detailed spatial assemblies that learners manipulate directly with their hands.',
     contribution:
-      'Co-developed with Vibhanshu Singh Sindhu under NIFT-Delhi mentorship across a three-month Meta-supported open-source XR fellowship.',
+      'Co-developed with Vibhanshu Singh Sindhu under NIFT-Delhi mentorship across a three-month Meta-supported FICCI open-source XR fellowship.',
     outcome:
-      'Delivered a complete three-month HoloLens 2 team prototype; recognized as Fellow on the NIFT project in the FICCI XROS Fellowship outcome report (page 29).',
+      'Delivered a complete three-month HoloLens 2 team prototype; recognized as Fellow on the NIFT project in the FICCI XROS Fellowship outcome report (page 29), backed by the Office of the Principal Scientific Adviser (PSA) to the Government of India as Knowledge Partner.',
     stack: ['HoloLens 2', 'Unity', 'MRTK', 'Vuforia', 'Blender', 'Substance Painter', 'Figma'],
     links: [
       { label: 'GitHub Repository', href: 'https://github.com/Ashish11828/xros-nift-project', primary: true },
+      {
+        label: 'Case Study (Medium)',
+        href: 'https://medium.com/@akumar49139/my-journey-into-xr-building-the-smart-sewing-machine-maintenance-guide-0e2650e4263c',
+      },
+      {
+        label: 'Meta Newsroom (XROS)',
+        href: 'https://about.fb.com/news/2022/11/accelerating-indias-contribution-in-extended-reality-technologies/',
+      },
+      {
+        label: 'Digital India Video',
+        href: 'https://www.youtube.com/watch?v=Dr7n1yDkzoY',
+      },
     ],
   },
   {
@@ -418,6 +467,31 @@ export const RESEARCH_PUBLICATIONS: ResearchItem[] = [
     href: 'https://atpi.eventsair.com/esa-xr-conference/programme',
     linkLabel: 'ESA XR Programme',
     kind: 'paper',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'ESA XR Conference 2026 · Official Video',
+        href: 'https://www.youtube.com/watch?v=2P6FHgGJWQY',
+        youtubeId: '2P6FHgGJWQY',
+      },
+      {
+        kind: 'news',
+        label: 'ESA XR Competence Centre',
+        href: 'https://www.esa.int/articles/esa-extended-reality-competence-centre',
+      },
+      {
+        kind: 'video',
+        label: 'ESA · How ESA Uses Extended Reality',
+        href: 'https://www.youtube.com/watch?v=PIzrIyabdPs',
+        youtubeId: 'PIzrIyabdPs',
+      },
+      {
+        kind: 'video',
+        label: 'ESA · LUNA Analog Facility (Cologne)',
+        href: 'https://www.youtube.com/watch?v=xkv0RGX77c4',
+        youtubeId: 'xkv0RGX77c4',
+      },
+    ],
   },
   {
     id: 'aivr-2026',
@@ -433,6 +507,14 @@ export const RESEARCH_PUBLICATIONS: ResearchItem[] = [
     href: 'https://www.aivr.org/AIVR2026.html',
     linkLabel: 'AIVR 2026',
     kind: 'paper',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'IEEE AIVR · Keynote (Mark Billinghurst)',
+        href: 'https://www.youtube.com/watch?v=ejr5wFExnlk',
+        youtubeId: 'ejr5wFExnlk',
+      },
+    ],
   },
   {
     id: 'icmlai-2026',
@@ -480,6 +562,20 @@ export const RESEARCH_PUBLICATIONS: ResearchItem[] = [
     href: 'https://vrs.ruhr-uni-bochum.de/programme-2026/',
     linkLabel: 'Demo Programme',
     kind: 'demo',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'VR Summit 2026 · Mel Slater Keynote (KlaesLab)',
+        href: 'https://www.youtube.com/watch?v=7K_uXK-NkI8',
+        youtubeId: '7K_uXK-NkI8',
+      },
+      {
+        kind: 'video',
+        label: 'VR Summit · Christian Klaes on Virtual Bodies',
+        href: 'https://www.youtube.com/watch?v=ECFmc1VvFAM',
+        youtubeId: 'ECFmc1VvFAM',
+      },
+    ],
   },
 ];
 
@@ -504,6 +600,36 @@ export const EXPERIENCES: ExperienceItem[] = [
     summary:
       'Authored 4 international 2026 research works (ESA XR Germany, AIVR Kobe, ICMLAI Spain, XRM Estonia) and an accepted VR Summit Bochum live demo; built XRCC finalist MedCareSnap and completed funded research programmes with DAAD, NAWA, and AI4I.',
     href: 'https://share.google/NXxM2sSHaWVdn83kw',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'ESA XR Conference 2026 · Official Video',
+        href: 'https://www.youtube.com/watch?v=2P6FHgGJWQY',
+        youtubeId: '2P6FHgGJWQY',
+      },
+      {
+        kind: 'article',
+        label: 'Math & Physics for XR (Medium)',
+        href: 'https://medium.com/@akumar49139/mathematics-and-physics-for-xr-engineering-870d115ecd30',
+      },
+      {
+        kind: 'news',
+        label: 'ESA XR Competence Centre',
+        href: 'https://www.esa.int/articles/esa-extended-reality-competence-centre',
+      },
+      {
+        kind: 'video',
+        label: 'ESA · Extended Reality in Space',
+        href: 'https://www.youtube.com/watch?v=PIzrIyabdPs',
+        youtubeId: 'PIzrIyabdPs',
+      },
+      {
+        kind: 'video',
+        label: 'ESA · LUNA Analog Facility',
+        href: 'https://www.youtube.com/watch?v=xkv0RGX77c4',
+        youtubeId: 'xkv0RGX77c4',
+      },
+    ],
   },
   {
     id: 'exp-akiya',
@@ -517,6 +643,19 @@ export const EXPERIENCES: ExperienceItem[] = [
     summary:
       'Contributed to automated data collection, cross-source integration, and database reliability workflows for a Japan-focused vacant-property discovery platform.',
     href: 'https://www.akiya2.com/about',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'AKIYA2.0 Pre-Seed News',
+        href: 'https://www.akiya2.com/media/news/68c4111f4d5046bca90837f2',
+      },
+      {
+        kind: 'video',
+        label: 'AKIYA2.0 · Official YouTube Feature',
+        href: 'https://www.youtube.com/watch?v=Zb_auZ64OdA',
+        youtubeId: 'Zb_auZ64OdA',
+      },
+    ],
   },
   {
     id: 'exp-tranquilmind',
@@ -530,22 +669,68 @@ export const EXPERIENCES: ExperienceItem[] = [
     summary:
       'Designed restorative VR environments for AI-driven wellness experiences and optimized Meta Quest frame pacing and spatial interactions in Unreal Engine and C++.',
     href: 'https://in.linkedin.com/company/tranquilmind',
+    relatedMedia: [
+      {
+        kind: 'article',
+        label: 'XR Portfolio Case Studies (Medium)',
+        href: 'https://medium.com/@akumar49139/xr-portfolio-ashish-kumar-db03c92e3bb0',
+      },
+    ],
   },
   {
     id: 'exp-xros',
     period: 'Apr – Nov 2023',
     role: 'XR Software Developer',
-    organization: 'Meta XROS Fellowship (FICCI)',
+    organization: 'Meta XROS Fellowship (FICCI · Office of the PSA, Govt. of India)',
     location: 'India',
     country: 'IN',
     symbols: [
       { src: '/src/assets/symbols/meta.svg', alt: 'Meta official symbol' },
       { src: '/src/assets/symbols/ficci.png', alt: 'FICCI official symbol' },
+      {
+        src: '/src/assets/symbols/psa_india.svg',
+        alt: 'Office of the Principal Scientific Adviser to the Government of India (Knowledge Partner)',
+        wide: true,
+      },
     ],
     platform: 'Unity · C# · Vuforia · HoloLens 2',
     summary:
-      'Built a hands-free industrial AR maintenance-guide prototype under NIFT mentorship as part of the Meta-supported open-source XR initiative; recognized in the FICCI XROS outcome report.',
+      'Built a hands-free industrial AR maintenance-guide prototype under NIFT mentorship as part of the Meta-supported FICCI open-source XR fellowship—with the Office of the Principal Scientific Adviser (PSA) to the Government of India (Prof. Ajay Kumar Sood) as Knowledge Partner and NeGD (MeitY) as Technical Partner; recognized in the FICCI XROS outcome report.',
     href: 'https://xrosfellowship.ficci.in/',
+    relatedMedia: [
+      {
+        kind: 'article',
+        label: 'Medium Case Study',
+        href: 'https://medium.com/@akumar49139/my-journey-into-xr-building-the-smart-sewing-machine-maintenance-guide-0e2650e4263c',
+      },
+      {
+        kind: 'news',
+        label: 'Meta Newsroom',
+        href: 'https://about.fb.com/news/2022/11/accelerating-indias-contribution-in-extended-reality-technologies/',
+      },
+      {
+        kind: 'news',
+        label: 'Mint (Livemint)',
+        href: 'https://www.livemint.com/technology/tech-news/meta-ficci-negd-announce-fellowship-for-developers-to-build-metaverse-use-cases-11669728896059.html',
+      },
+      {
+        kind: 'news',
+        label: 'Digital Terminal',
+        href: 'https://digitalterminal.in/association-news/ficci-successfully-concluded-xros-fellowship-program',
+      },
+      {
+        kind: 'video',
+        label: 'Digital India · XROS Fellowship',
+        href: 'https://www.youtube.com/watch?v=Dr7n1yDkzoY',
+        youtubeId: 'Dr7n1yDkzoY',
+      },
+      {
+        kind: 'video',
+        label: 'DD India · Graduation Summit',
+        href: 'https://www.youtube.com/watch?v=w8zlitEtsjk',
+        youtubeId: 'w8zlitEtsjk',
+      },
+    ],
   },
 ];
 
@@ -594,16 +779,51 @@ export const RECOGNITIONS: RecognitionItem[] = [
     id: 'rec-xros',
     group: 'fellowships',
     groupLabel: 'Fellowships & Scholarships',
-    metaLeft: 'Meta XROS · India',
+    metaLeft: 'Meta XROS · FICCI · Office of the PSA, India',
     country: 'IN',
     symbols: [
       { src: '/src/assets/symbols/meta.svg', alt: 'Meta official symbol' },
       { src: '/src/assets/symbols/ficci.png', alt: 'FICCI official symbol' },
+      {
+        src: '/src/assets/symbols/psa_india.svg',
+        alt: 'Office of the Principal Scientific Adviser to the Government of India (Knowledge Partner)',
+        wide: true,
+      },
     ],
     title: 'Top 100 Meta Developer',
-    description: 'Selected among the top 100 fellows nationwide for the Meta-supported open-source XR programme.',
+    description:
+      'Selected among the top 100 fellows nationwide for the Meta-supported FICCI open-source XR fellowship, with the Office of the Principal Scientific Adviser (PSA) to the Government of India (Prof. Ajay Kumar Sood) as Knowledge Partner and NeGD (MeitY) as Technical Partner.',
     outcome: '100 of 2,800+ applicants',
     href: 'https://www.ficci.in/press_release_details/4697',
+    relatedMedia: [
+      {
+        kind: 'article',
+        label: 'Medium Essay',
+        href: 'https://medium.com/@akumar49139/my-journey-into-xr-building-the-smart-sewing-machine-maintenance-guide-0e2650e4263c',
+      },
+      {
+        kind: 'news',
+        label: 'The Times of India',
+        href: 'https://timesofindia.indiatimes.com/gadgets-news/ficcis-xr-open-source-fellowship-program-gets-meta-support/articleshow/95860134.cms',
+      },
+      {
+        kind: 'news',
+        label: 'Business Standard',
+        href: 'https://www.business-standard.com/article/companies/meta-pledges-1-mn-support-for-extended-reality-fellowship-program-in-india-122112901319_1.html',
+      },
+      {
+        kind: 'video',
+        label: 'Digital India · XROS Video',
+        href: 'https://www.youtube.com/watch?v=Dr7n1yDkzoY',
+        youtubeId: 'Dr7n1yDkzoY',
+      },
+      {
+        kind: 'video',
+        label: 'DD India · Broadcast',
+        href: 'https://www.youtube.com/watch?v=w8zlitEtsjk',
+        youtubeId: 'w8zlitEtsjk',
+      },
+    ],
   },
   {
     id: 'rec-xrbootcamp',
@@ -620,6 +840,35 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Awarded an $8,000 full scholarship for intensive XR engineering training; graduated with High Honors.',
     outcome: '$8,000 · High Honors',
     href: 'https://xrbootcamp.com/',
+    relatedMedia: [
+      {
+        kind: 'article',
+        label: 'My XR Bootcamp Journey (Medium)',
+        href: 'https://medium.com/@akumar49139/my-xr-bootcamp-journey-from-curiosity-to-creation-in-virtual-reality-and-xr-7149cfaaf742',
+      },
+      {
+        kind: 'news',
+        label: 'Beyond Inclusion Scholarship',
+        href: 'https://xrbootcamp.com/xrbootcamp-beyond-inclusion-scholarship/',
+      },
+      {
+        kind: 'news',
+        label: 'Pearson × XR Bootcamp',
+        href: 'https://plc.pearson.com/en-GB/news-and-insights/news/pearson-and-xr-bootcamp-partner-create-flagship-vr-prototypes',
+      },
+      {
+        kind: 'video',
+        label: 'AWE XR · Beyond Inclusion',
+        href: 'https://www.youtube.com/watch?v=gl7ksf4fDaU',
+        youtubeId: 'gl7ksf4fDaU',
+      },
+      {
+        kind: 'video',
+        label: 'XR Bootcamp · Master Class',
+        href: 'https://www.youtube.com/watch?v=S091Rglmwnc',
+        youtubeId: 'S091Rglmwnc',
+      },
+    ],
   },
   {
     id: 'rec-mxr',
@@ -632,13 +881,26 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Conference registration fee waiver plus planned travel and accommodation support (at least $300) for in-person participation.',
     outcome: 'Scholarship Awarded',
     href: 'https://www.meaningfulxr.org/about-mxr/past-mxr-conferences/mxr2026',
+    relatedMedia: [
+      {
+        kind: 'article',
+        label: 'Frontiers · Meaningful XR Research Topic',
+        href: 'https://www.frontiersin.org/research-topics/69515/exploring-meaningful-extended-reality-xr-experiences-psychological-educational-and-data-driven-perspectives',
+      },
+      {
+        kind: 'video',
+        label: 'Meaningful XR · Official Promo',
+        href: 'https://www.youtube.com/watch?v=LZMTAVW1PV4',
+        youtubeId: 'LZMTAVW1PV4',
+      },
+    ],
   },
   // Global Summer & Winter Schools
   {
     id: 'rec-imt',
     group: 'schools',
     groupLabel: 'Global Schools',
-    metaLeft: 'IMT Lucca · Italy',
+    metaLeft: 'IMT Lucca · HTW Berlin (DE:HIVE) · Italy & Germany',
     country: 'IT',
     symbols: [
       {
@@ -647,16 +909,38 @@ export const RECOGNITIONS: RecognitionItem[] = [
         wide: true,
       },
       {
+        src: '/src/assets/symbols/htw_berlin.svg',
+        alt: 'HTW Berlin — DE:HIVE Institute for Game Design official logo',
+        wide: true,
+      },
+      {
         alt: 'DAAD — Deutscher Akademischer Austauschdienst (German Academic Exchange Service)',
         iconKey: 'daad',
       },
     ],
-    title: 'Game Design Summer School — IMT Lucca',
+    title: 'Game Design Summer School — IMT Lucca & HTW Berlin (DE:HIVE)',
     description:
-      'Funded by DAAD (Deutscher Akademischer Austauschdienst — German Academic Exchange Service). Project-based workshops combining game design, game theory, game jams, and circular economy prototyping.',
+      'Co-organized by IMT School for Advanced Studies Lucca (Game Science Research Center) and HTW Berlin (DE:HIVE — Institute for Game Design, Germany), funded by DAAD (Deutscher Akademischer Austauschdienst). Project-based workshops combining game design, game theory, game jams, and circular economy prototyping.',
     outcome: 'Funded by DAAD (German Academic Exchange Service)',
-    tags: ['DAAD Funded', 'Game Design', 'Game Theory', 'Circular Economy'],
+    tags: ['DAAD Funded', 'HTW Berlin · DE:HIVE', 'Game Design', 'Game Theory', 'Circular Economy'],
     href: 'https://www.imtlucca.it/summer-school-game-design-meets-game-theory-prototyping-circular-economies',
+    relatedMedia: [
+      {
+        kind: 'article',
+        label: 'Medium Article · IMT Lucca',
+        href: 'https://medium.com/@akumar49139/during-the-game-design-summer-school-at-imt-lucca-i-had-an-enriching-experience-that-broadened-my-356c083938d9',
+      },
+      {
+        kind: 'news',
+        label: 'HTW Berlin (DE:HIVE) Program',
+        href: 'https://gamedesign.htw-berlin.de/dehive/transfer/summerschool/',
+      },
+      {
+        kind: 'news',
+        label: 'European Game Science Lab',
+        href: 'https://gamesciencelab.eu/?page_id=311',
+      },
+    ],
   },
   {
     id: 'rec-isaga',
@@ -676,6 +960,19 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Participation fee waived via a Polish National Agency for Academic Exchange (NAWA) grant.',
     outcome: 'NAWA Grant · Fee Waived',
     href: 'https://www.kozminski.edu.pl/en/isaga-summer-school-2026',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'ISAGA Official Summer Schools',
+        href: 'https://isaga.com/our-activities/summer-schools/',
+      },
+      {
+        kind: 'video',
+        label: 'ISAGA · Digital Game-Based Learning',
+        href: 'https://www.youtube.com/watch?v=JqBnh4dnOrY',
+        youtubeId: 'JqBnh4dnOrY',
+      },
+    ],
   },
   {
     id: 'rec-nyu',
@@ -695,6 +992,19 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Studied exploratory data analysis, NLP, computer vision, convolutional neural networks, and computational image analysis.',
     outcome: 'Fully Funded · NYU Abu Dhabi',
     href: 'https://wp.nyu.edu/widh/widh-2024/',
+    relatedMedia: [
+      {
+        kind: 'article',
+        label: 'Medium Article · NYU Abu Dhabi',
+        href: 'https://medium.com/@akumar49139/during-my-time-at-the-fully-funded-nyu-winter-school-in-computing-i-had-the-opportunity-to-immerse-43e826cb11b1',
+      },
+      {
+        kind: 'video',
+        label: 'NYUAD Digital Humanities · Prof. David Wrisley',
+        href: 'https://www.youtube.com/watch?v=iXGh3ky5YrE',
+        youtubeId: 'iXGh3ky5YrE',
+      },
+    ],
   },
   {
     id: 'rec-ai4i',
@@ -715,6 +1025,18 @@ export const RECOGNITIONS: RecognitionItem[] = [
     outcome: 'Selected · Completed',
     tags: ['Cryptography', 'Machine Learning', 'AI Security'],
     href: 'https://ai4i.it/ias-winter-school-2026/',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'AI4I Official Newsroom',
+        href: 'https://ai4i.it/news/',
+      },
+      {
+        kind: 'video',
+        label: 'AI4I CSP–IAS Seminars (YouTube)',
+        href: 'https://www.youtube.com/@AI4I-CSP-IAS',
+      },
+    ],
   },
   // Competitions, Mentoring & Awards
   {
@@ -734,6 +1056,18 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Achieved a perfect score across algorithmic coding problems in the GAME FREAK challenge.',
     outcome: '1st of 33 · 100/100',
     href: 'https://job.tracks.run/user/reports/challenges/gamefreak-lp-03',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'GAME FREAK Official Showcase',
+        href: 'https://www.gamefreak.co.jp/town/30th/en/',
+      },
+      {
+        kind: 'video',
+        label: 'GAME FREAK Official YouTube',
+        href: 'https://www.youtube.com/channel/UCstGT-0e8lJIehj44lyOgVA/videos',
+      },
+    ],
   },
   {
     id: 'rec-tracks',
@@ -746,6 +1080,13 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Top-ranked finish with a 100/100 evaluation score on Tracks Jobs Japan.',
     outcome: 'Ranked 1st · 100/100',
     href: 'https://job.tracks.run/share/programmingtest-26-01/4b04fb7e-294d-4912-8e40-b4e63901581c',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'Givery (Track) · Japan Dev Profile',
+        href: 'https://japan-dev.com/companies/givery',
+      },
+    ],
   },
   {
     id: 'rec-mit',
@@ -765,6 +1106,25 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Selected to volunteer as an in-person technical mentor for XR builders at MIT (22–26 Jan 2026).',
     outcome: 'Selected Mentor',
     href: 'https://www.realityhackatmit.com/',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'ZDNet · MIT Reality Hack',
+        href: 'https://www.zdnet.com/article/mit-reality-hack-revealed-the-momentum-building-in-vr-ar-and-xr/',
+      },
+      {
+        kind: 'video',
+        label: 'Reality Hack at MIT 2026 at a Glance',
+        href: 'https://www.youtube.com/watch?v=_ZMKB-cDz9g',
+        youtubeId: '_ZMKB-cDz9g',
+      },
+      {
+        kind: 'video',
+        label: 'MIT Reality Hack · Opening Ceremony',
+        href: 'https://www.youtube.com/watch?v=iksQH5SkYZ4',
+        youtubeId: 'iksQH5SkYZ4',
+      },
+    ],
   },
   {
     id: 'rec-buildathon',
@@ -784,6 +1144,13 @@ export const RECOGNITIONS: RecognitionItem[] = [
     outcome: 'Shortlisted Finalist · RoboXR AI',
     tags: ['RoboXR AI', 'XREAL & Android XR', 'ISO 10218'],
     href: 'https://github.com/Ashish11828/roboxreal',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'Startup Buildathon India 2026 Hub',
+        href: 'https://startupbuildathon.com/',
+      },
+    ],
   },
   {
     id: 'rec-xrcc',
@@ -796,6 +1163,20 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Team advanced to official finalist standing from approximately 190 worldwide submissions.',
     outcome: 'Global Finalist',
     href: 'https://www.xrcc.events/',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'XRCC 2026 · Official Announcement',
+        href: 'https://www.youtube.com/watch?v=Ow6E30DGLis',
+        youtubeId: 'Ow6E30DGLis',
+      },
+      {
+        kind: 'video',
+        label: 'XRCC Online · Global XR Hackathon',
+        href: 'https://www.youtube.com/watch?v=g_sXqGcangs',
+        youtubeId: 'g_sXqGcangs',
+      },
+    ],
   },
   {
     id: 'rec-qiskit',
@@ -808,6 +1189,19 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Top 10 finalist on 1 November 2026 with a hybrid quantum-classical medical classification model.',
     outcome: 'Top 10 Finalist',
     href: 'https://qff26.quantumx.foundation/kochi-hack',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'IBM Quantum Blog · Qiskit Fall Fest 2026',
+        href: 'https://www.ibm.com/quantum/blog/qiskit-fall-fest-2026',
+      },
+      {
+        kind: 'video',
+        label: 'IBM Qiskit · Qiskit Fall Fest 2026',
+        href: 'https://www.youtube.com/watch?v=dtis9E1-4vY',
+        youtubeId: 'dtis9E1-4vY',
+      },
+    ],
   },
   {
     id: 'rec-djx',
@@ -822,6 +1216,19 @@ export const RECOGNITIONS: RecognitionItem[] = [
     outcome: '1st Prize · ₹50,000 · Mentor',
     tags: ['1st Prize', '₹50,000 Award', 'XR Mentoring'],
     href: 'https://djxhackathon.devpost.com/',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'DJXHack Official Portal',
+        href: 'https://djxhack.com/',
+      },
+      {
+        kind: 'video',
+        label: 'DJXHack · Community Feature',
+        href: 'https://www.youtube.com/watch?v=vFnnVbtbYFo',
+        youtubeId: 'vFnnVbtbYFo',
+      },
+    ],
   },
   {
     id: 'rec-interiit',
@@ -840,6 +1247,18 @@ export const RECOGNITIONS: RecognitionItem[] = [
     title: 'Inter IIT Tech Meet 12.0 — Game Development',
     description: 'Selected for IIT Jodhpur’s Inter IIT Tech Meet 12.0 contingent pool in Game Development.',
     outcome: 'Contingent Selection',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'IIT Madras Press Release',
+        href: 'https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-host-inter-iit-tech-meet-19-22-dec-2023',
+      },
+      {
+        kind: 'news',
+        label: 'The Hindu · Inter-IIT Tech Meet',
+        href: 'https://www.thehindu.com/news/national/tamil-nadu/nearly-1000-students-to-participate-in-inter-tech-meet-hosted-by-iit-m/article67650375.ece',
+      },
+    ],
   },
   {
     id: 'rec-codechef',
@@ -852,6 +1271,14 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Sustained competitive programming practice across data structures, graph algorithms, and dynamic programming.',
     outcome: '2,998 Solved',
     href: 'https://www.codechef.com/users/ashish_q121',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'CodeChef · Official Learning Showcase',
+        href: 'https://www.youtube.com/watch?v=7XPJ6c7h_Vk',
+        youtubeId: '7XPJ6c7h_Vk',
+      },
+    ],
   },
   // Education & Training
   {
@@ -872,6 +1299,20 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'Interdisciplinary Research Platform (IDRP), IIT Jodhpur. Coursework: DSA, Programming, Android, HCI, AR/VR Content Creation, Machine Learning, R, Databases, Software Engineering.',
     outcome: 'Graduated · India',
     href: 'https://iitj.ac.in/dh/en/msc-digital-humanities',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'IIT Jodhpur · Intro to Digital Humanities',
+        href: 'https://www.youtube.com/watch?v=M-6fJxRxTxE',
+        youtubeId: 'M-6fJxRxTxE',
+      },
+      {
+        kind: 'video',
+        label: 'IIT Jodhpur × Waseda · DH Research Talk',
+        href: 'https://www.youtube.com/watch?v=wLYpaQth534',
+        youtubeId: 'wLYpaQth534',
+      },
+    ],
   },
   {
     id: 'edu-gitam',
@@ -890,6 +1331,13 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: 'School of Sciences, Visakhapatnam. Coursework: DBMS, Data Analytics, Unix, Programming, Computational Biology, Drug Design.',
     outcome: 'Graduated · India',
     href: 'https://www.gitam.edu/',
+    relatedMedia: [
+      {
+        kind: 'video',
+        label: 'GITAM University Official YouTube',
+        href: 'https://www.youtube.com/gitamdeemeduniversity',
+      },
+    ],
   },
   {
     id: 'edu-fastfutures',
@@ -902,10 +1350,58 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description: '12-week digital business skills programme covering Entrepreneurship, Data & Technology, Marketing, Finance, and Teamwork.',
     outcome: 'Certificate of Graduation',
     href: 'https://www.fastfutures.com/for-individuals/fastfutures/programme-overview/',
+    relatedMedia: [
+      {
+        kind: 'news',
+        label: 'PR Newswire · FastFutures Impact Report',
+        href: 'https://www.prnewswire.com/news-releases/avado-announces-the-fastfutures-movement-with-its-impact-report--strategic-vision-2022-301738270.html',
+      },
+      {
+        kind: 'video',
+        label: 'FastFutures Talks (YouTube)',
+        href: 'https://www.youtube.com/playlist?list=PLJnmej5qM5t9swvloJlsx46KYWGTicNRC',
+      },
+    ],
   },
 ];
 
 export const WRITING_ITEMS: WritingItem[] = [
+  {
+    label: 'XR Engineering · Medium',
+    icon: 'medium',
+    title: 'Mathematics and Physics for XR Engineering',
+    href: 'https://medium.com/@akumar49139/mathematics-and-physics-for-xr-engineering-870d115ecd30',
+  },
+  {
+    label: 'XR Bootcamp · US',
+    country: 'US',
+    symbol: {
+      src: '/src/assets/symbols/xr_bootcamp.png',
+      alt: 'XR Bootcamp official symbol',
+    },
+    title: 'My XR Bootcamp Journey: From Curiosity to Creation in VR & XR',
+    href: 'https://medium.com/@akumar49139/my-xr-bootcamp-journey-from-curiosity-to-creation-in-virtual-reality-and-xr-7149cfaaf742',
+  },
+  {
+    label: 'Meta XROS · India',
+    country: 'IN',
+    symbol: {
+      src: '/src/assets/symbols/meta.svg',
+      alt: 'Meta official symbol',
+    },
+    title: 'My Journey into XR: Building the Smart Sewing Machine Maintenance Guide',
+    href: 'https://medium.com/@akumar49139/my-journey-into-xr-building-the-smart-sewing-machine-maintenance-guide-0e2650e4263c',
+  },
+  {
+    label: 'Official Press · Meta Newsroom',
+    country: 'IN',
+    symbol: {
+      src: '/src/assets/symbols/ficci.png',
+      alt: 'FICCI official symbol',
+    },
+    title: 'Meta & FICCI XROS Fellowship: Accelerating India’s Contribution in XR Technologies',
+    href: 'https://about.fb.com/news/2022/11/accelerating-indias-contribution-in-extended-reality-technologies/',
+  },
   {
     label: 'Portfolio',
     icon: 'medium',
@@ -934,6 +1430,201 @@ export const WRITING_ITEMS: WritingItem[] = [
     },
     title: 'The Fully Funded NYU Winter School in Computing',
     href: 'https://medium.com/@akumar49139/during-my-time-at-the-fully-funded-nyu-winter-school-in-computing-i-had-the-opportunity-to-immerse-43e826cb11b1',
+  },
+];
+
+export const OFFICIAL_VIDEOS: VideoItem[] = [
+  {
+    id: 'xros-digital-india',
+    youtubeId: 'Dr7n1yDkzoY',
+    label: 'Digital India (MeitY) · Official YouTube Feature',
+    title: 'The FICCI XROS Fellowship Programme',
+    description:
+      'Official Digital India overview of the Meta–FICCI XROS Fellowship with NeGD (MeitY) and the Office of the PSA.',
+    href: 'https://www.youtube.com/watch?v=Dr7n1yDkzoY',
+    symbol: {
+      src: '/src/assets/symbols/ficci.png',
+      alt: 'FICCI official symbol',
+    },
+  },
+  {
+    id: 'xros-dd-india',
+    youtubeId: 'w8zlitEtsjk',
+    label: 'DD India · Official National Broadcast',
+    title: 'FICCI Concludes XROS Fellowship Program',
+    description:
+      'Official DD India broadcast covering the Meta–FICCI XROS Fellowship graduation summit and open-source XR showcase.',
+    href: 'https://www.youtube.com/watch?v=w8zlitEtsjk',
+    symbol: {
+      src: '/src/assets/symbols/psa_india.svg',
+      alt: 'Office of the Principal Scientific Adviser to the Government of India',
+      wide: true,
+    },
+  },
+  {
+    id: 'pets-home-meta-hackathon',
+    youtubeId: 'kyiWlSmBpT0',
+    label: 'Meta Hackathon · Official YouTube Demo',
+    title: "Pet's Home — Spatial Mixed-Reality Prototype",
+    description:
+      'Interactive mixed-reality virtual pet room-extension and storytelling experience built for Meta Hackathon.',
+    href: 'https://youtu.be/kyiWlSmBpT0',
+    symbol: {
+      src: '/src/assets/symbols/meta.svg',
+      alt: 'Meta official symbol',
+    },
+  },
+  {
+    id: 'xrbootcamp-awe-beyond-inclusion',
+    youtubeId: 'gl7ksf4fDaU',
+    label: 'AWE XR · Official Coalition Launch',
+    title: 'Beyond Inclusion Kick-off: XRSI, XR Bootcamp & Meta',
+    description:
+      'Official AWE XR session launching the Beyond Inclusion scholarship initiative with XR Bootcamp, Meta, and XRSI.',
+    href: 'https://www.youtube.com/watch?v=gl7ksf4fDaU',
+    symbol: {
+      src: '/src/assets/symbols/xr_bootcamp.png',
+      alt: 'XR Bootcamp official symbol',
+    },
+  },
+  {
+    id: 'xrbootcamp-masterclass-highlights',
+    youtubeId: 'S091Rglmwnc',
+    label: 'XR Bootcamp · Official YouTube Channel',
+    title: 'Highlights of the XR Bootcamp Master Class',
+    description:
+      'Official XR Bootcamp showcase highlighting spatial interaction design, Unity XR engineering, and cohort prototypes.',
+    href: 'https://www.youtube.com/watch?v=S091Rglmwnc',
+    symbol: {
+      src: '/src/assets/symbols/xr_bootcamp.png',
+      alt: 'XR Bootcamp official symbol',
+    },
+  },
+];
+
+export const XROS_PRESS_ARTICLES: PressArticleItem[] = [
+  {
+    id: 'xros-digital-terminal',
+    outlet: 'Digital Terminal',
+    date: 'Nov 2023',
+    milestone: 'Graduation Summit',
+    title: 'FICCI Successfully Concluded XROS Fellowship Program',
+    href: 'https://digitalterminal.in/association-news/ficci-successfully-concluded-xros-fellowship-program',
+  },
+  {
+    id: 'xros-csr-journal',
+    outlet: 'The CSR Journal',
+    date: 'Nov 2023',
+    milestone: 'PSA Keynote',
+    title: 'Prof. Ajay Sood (Principal Scientific Adviser) Addresses XROS Fellowship Valedictory Session',
+    href: 'https://thecsrjournal.in/corporate-social-responsibility-csr-news-government-working-on-one-nation-one-subscription-to-promote-research-and-innovation-prof-ajay-sood-principal-scientific-advisor',
+  },
+  {
+    id: 'xros-ficci-cohort',
+    outlet: 'FICCI Press Release',
+    date: 'May 2023',
+    milestone: '100 Fellows Shortlisted',
+    title: 'FICCI Announces Cohort of 100 Shortlisted Indian Developers for XROS Fellowship',
+    href: 'https://ficci.in/press_release_details/4697',
+  },
+  {
+    id: 'xros-livemint',
+    outlet: 'Mint (Livemint)',
+    date: 'Nov 2022',
+    milestone: 'National Launch',
+    title: 'Meta, FICCI, NeGD Announce Fellowship for Developers to Build Metaverse Use Cases',
+    href: 'https://www.livemint.com/technology/tech-news/meta-ficci-negd-announce-fellowship-for-developers-to-build-metaverse-use-cases-11669728896059.html',
+  },
+  {
+    id: 'xros-toi',
+    outlet: 'The Times of India',
+    date: 'Nov 2022',
+    milestone: 'National Launch',
+    title: 'FICCI’s XR Open Source Fellowship Program Gets Meta Support',
+    href: 'https://timesofindia.indiatimes.com/gadgets-news/ficcis-xr-open-source-fellowship-program-gets-meta-support/articleshow/95860134.cms',
+  },
+  {
+    id: 'xros-business-standard',
+    outlet: 'Business Standard',
+    date: 'Nov 2022',
+    milestone: '$1M Program Grant',
+    title: 'Meta Pledges $1 Mn Support for Extended Reality Fellowship Program in India',
+    href: 'https://www.business-standard.com/article/companies/meta-pledges-1-mn-support-for-extended-reality-fellowship-program-in-india-122112901319_1.html',
+  },
+  {
+    id: 'xros-meta-newsroom',
+    outlet: 'Meta Newsroom',
+    date: 'Nov 2022',
+    milestone: 'Official Announcement',
+    title: 'Accelerating India’s Contribution in Extended Reality Technologies',
+    href: 'https://about.fb.com/news/2022/11/accelerating-indias-contribution-in-extended-reality-technologies/',
+  },
+  {
+    id: 'xros-ficci-launch',
+    outlet: 'FICCI Press Release',
+    date: 'Nov 2022',
+    milestone: 'Official Press Release',
+    title: 'FICCI & Meta Launch $1M XROS Fellowship with NeGD (MeitY) and Office of the PSA',
+    href: 'https://www.ficci.in/press_release_details/4606',
+  },
+  {
+    id: 'xros-odishatv',
+    outlet: 'OdishaTV',
+    date: 'Nov 2022',
+    milestone: 'Media Coverage',
+    title: 'Meta Supports FICCI, NeGD to Train 100 Indian Developers in Metaverse Tech',
+    href: 'https://odishatv.in/news/technology/meta-supports-ficci-negd-to-train-100-indian-developers-in-metaverse-tech-191312',
+  },
+];
+
+export const XR_BOOTCAMP_PRESS_ARTICLES: PressArticleItem[] = [
+  {
+    id: 'xrb-sensai-hack-2025',
+    outlet: 'XR Bootcamp Newsroom',
+    date: 'Jan 2026',
+    milestone: 'Global XR & AI Hackathon',
+    title: 'SensAI Hack World Tour 2025: Cologne, Barcelona & San Francisco — 80 XR AI Projects, 353 Hackers',
+    href: 'https://xrbootcamp.com/sensai-hack-world-tour-2025/',
+  },
+  {
+    id: 'xrb-global-xr-hack-2024',
+    outlet: 'XR Bootcamp Press Release',
+    date: 'Oct 2024',
+    milestone: 'Meta & Industry Partners',
+    title: 'Global XR & AI Hack 2024: 4 Cities, 520 Hackers, 120 AI & XR Apps',
+    href: 'https://xrbootcamp.com/global-xr-hack-2024/',
+  },
+  {
+    id: 'xrb-beyond-inclusion',
+    outlet: 'XR Bootcamp × Unity & Meta',
+    date: 'Nov 2023',
+    milestone: 'Scholarship Program',
+    title: 'Beyond Inclusion Scholarship to Increase Diversity in XR',
+    href: 'https://xrbootcamp.com/xrbootcamp-beyond-inclusion-scholarship/',
+  },
+  {
+    id: 'xrb-meta-presence',
+    outlet: 'XR Bootcamp × Meta',
+    date: 'Nov 2023',
+    milestone: 'Meta Presence Platform',
+    title: 'Build Your Mixed Reality Game and Publish on Meta’s App Lab',
+    href: 'https://xrbootcamp.com/meta-presence-platform/',
+  },
+  {
+    id: 'xrb-pearson-newsroom',
+    outlet: 'Pearson plc Newsroom',
+    date: 'Jan 2023',
+    milestone: 'Enterprise Partnership',
+    title: 'Pearson and XR Bootcamp Partner to Create Flagship VR Prototypes',
+    href: 'https://plc.pearson.com/en-GB/news-and-insights/news/pearson-and-xr-bootcamp-partner-create-flagship-vr-prototypes',
+  },
+  {
+    id: 'xrb-vrara-training',
+    outlet: 'VR/AR Association (VRARA)',
+    date: 'Ecosystem Partner',
+    milestone: 'Industry News',
+    title: 'VRARA Training Program & Global XR Developer Ecosystem News',
+    href: 'https://www.thevrara.com/news2/category/VRARA+Training+Program',
   },
 ];
 

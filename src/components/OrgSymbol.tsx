@@ -33,7 +33,9 @@ export interface SymbolSpec {
     | 'cbse'
     | 'aivr'
     | 'daad'
-    | 'unity';
+    | 'unity'
+    | 'robotics'
+    | 'psa';
 }
 
 interface OrgSymbolProps {
@@ -90,6 +92,21 @@ export const OrgSymbol: React.FC<OrgSymbolProps> = ({ symbol, size = 'md' }) => 
     );
   }
 
+  if (symbol.iconKey === 'psa') {
+    return (
+      <span
+        aria-label={symbol.alt}
+        title={symbol.alt}
+        className={`inline-flex items-center gap-1 rounded-md border border-[#2C4B7A] bg-[#13294B] px-2 font-mono font-bold tracking-tight text-[#FAF8F4] shrink-0 ${floatClass} ${
+          size === 'sm' ? 'h-6 text-[9px]' : 'h-8 text-[10px]'
+        }`}
+      >
+        <span>PSA</span>
+        <span className="text-[#F5C27B]">GoI</span>
+      </span>
+    );
+  }
+
   if (symbol.iconKey === 'unity') {
     return (
       <span
@@ -116,7 +133,9 @@ export const OrgSymbol: React.FC<OrgSymbolProps> = ({ symbol, size = 'md' }) => 
             ? Cpu
             : symbol.iconKey === 'cbse'
               ? GraduationCap
-              : Sparkles;
+              : symbol.iconKey === 'robotics'
+                ? Bot
+                : Sparkles;
 
     return (
       <span
@@ -141,7 +160,7 @@ export const OrgSymbol: React.FC<OrgSymbolProps> = ({ symbol, size = 'md' }) => 
       <span
         title={symbol.alt}
         className={`inline-flex items-center justify-center overflow-hidden rounded-md border px-2 py-1 shrink-0 ${plateClass} ${floatClass} ${
-          size === 'sm' ? 'h-7 max-w-[92px]' : 'h-8 max-w-[116px]'
+          size === 'sm' ? 'h-7 max-w-[124px]' : 'h-8 max-w-[152px]'
         }`}
       >
         <img
@@ -199,6 +218,7 @@ export type DomainSymbolKey =
   | 'deepml'
   | 'kaggle'
   | 'medium'
+  | 'youtube'
   | 'essay'
   | 'resource';
 
@@ -286,6 +306,12 @@ export const DomainSymbol: React.FC<{ kind: DomainSymbolKey; className?: string 
             <circle cx="6.5" cy="12" r="5" />
             <ellipse cx="15.2" cy="12" rx="2.6" ry="4.7" />
             <ellipse cx="20.4" cy="12" rx="1.1" ry="4.2" />
+          </svg>
+        );
+      case 'youtube':
+        return (
+          <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14C4.5 20.5 12 20.5 12 20.5s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
           </svg>
         );
       default:
